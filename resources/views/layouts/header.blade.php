@@ -43,12 +43,18 @@
                     </ul>
 
                 </div>
-
-            </div>
+                <div class="d-flex ms-auto">
+                    @if (Auth::guard('customer')->check())
+                        <a href="{{ url('/logout') }}" class="btn btn-primary">Logout</a>
+                    @else
+                        <a href="{{ url('/register') }}" class="btn btn-primary">Register</a>
+                    @endif
+                </div>
         </nav>
     </header>
     <main>
-        {{ $slot }}
+    
+        @yield('website-main-content')
     </main>
     <footer>
         <!-- place footer here -->

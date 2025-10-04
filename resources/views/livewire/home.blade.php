@@ -1,4 +1,5 @@
-<div>
+@extends('layouts.header')
+@section('website-main-content')
     {{-- Because she competes with no one, no one can compete with her. --}}
 
     <section class="bg-liner">
@@ -505,4 +506,4 @@
     </section>
 
 
-</div>
+@endsection

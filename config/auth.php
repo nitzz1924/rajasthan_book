@@ -40,6 +40,10 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        'customer' => [
+            'driver' => 'session',
+            'provider' => 'users_registers',
+        ],
     ],
 
     /*
@@ -64,7 +68,10 @@ return [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', App\Models\User::class),
         ],
-
+        'users_registers' => [
+            'driver' => 'eloquent',
+            'model' => env('AUTH_REGISTER_MODEL', App\Models\Registeruser::class),
+        ],
         // 'users' => [
         //     'driver' => 'database',
         //     'table' => 'users',
