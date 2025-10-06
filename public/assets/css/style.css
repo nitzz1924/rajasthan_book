@@ -24,6 +24,7 @@
 }
 
 .green-liner {
+    
     background-image: linear-gradient(#358B92, #102A2C);
 }
 
@@ -43,6 +44,25 @@
     background-image: linear-gradient(#E72EA9, #121528);
 }
 
+.orange-liner {
+    background-image: linear-gradient(#FFA726, #4E260E);
+}
+
+.red-liner {
+    background-image: linear-gradient(#FF5252, #2C1010);
+}
+
+.teal-liner {
+    background-image: linear-gradient(#1DE9B6, #10332C);
+}
+
+.blue-liner {
+    background-image: linear-gradient(#2979FF, #10203C);
+}
+
+.indigo-liner {
+    background-image: linear-gradient(#5C6BC0, #1A1C2C);
+}
 .box {
     flex: 1;
     transition: all 0.3s ease-in-out;
@@ -92,43 +112,102 @@
 
 .green-liner .btn-name {
     box-shadow: -1px -1px 3.8px #1FF0FF, 1px -1px 30.2px #1FF0FF;
+    background-color: #1FF0FF;
 }
 
 .yellow-liner .btn-name {
     box-shadow: -1px -1px 3.8px #FFDE0C, 1px -1px 30.2px #FFDE0C;
+    background-color: #FFDE0C;
 }
 
 .light-blue-liner .btn-name {
     box-shadow: -1px -1px 3.8px #14BEFF, 1px -1px 30.2px #14BEFF;
+    background-color: #14BEFF;
 }
 
 .purple-liner .btn-name {
     box-shadow: -1px -1px 3.8px #7F35FF, 1px -1px 30.2px #7F35FF;
+    background-color: #7F35FF;
 }
 
 .pink-liner .btn-name {
     box-shadow: -1px -1px 3.8px #FF2CAA, 1px -1px 30.2px #FF2CAA;
+    background-color: #FF2CAA;
+}
+.orange-liner .btn-name {
+    box-shadow: -1px -1px 3.8px #FFA726, 1px -1px 30.2px #FFA726;
+    background-color: #FFA726;
 }
 
+.red-liner .btn-name {
+    box-shadow: -1px -1px 3.8px #FF5252, 1px -1px 30.2px #FF5252;
+    background-color: #FF5252;
+}
+
+.teal-liner .btn-name {
+    box-shadow: -1px -1px 3.8px #1DE9B6, 1px -1px 30.2px #1DE9B6;
+    background-color: #1DE9B6;
+}
+
+.blue-liner .btn-name {
+    box-shadow: -1px -1px 3.8px #2979FF, 1px -1px 30.2px #2979FF;
+    background-color: #2979FF;
+}
+
+.indigo-liner .btn-name {
+    box-shadow: -1px -1px 3.8px #5C6BC0, 1px -1px 30.2px #5C6BC0;
+    background-color: #5C6BC0;
+}
 .green-liner .btn-arrow {
     box-shadow: 1px 1px 4px #1FF0FF;
+    background-color: #1FF0FF;
 }
 
 .yellow-liner .btn-arrow {
     box-shadow: 1px 1px 4px #FFDE0C;
+    background-color: #FFDE0C;
 }
 
 .light-blue-liner .btn-arrow {
     box-shadow: 1px 1px 4px #14BEFF;
+    background-color: #14BEFF;
 }
 
 .purple-liner .btn-arrow {
     box-shadow: 1px 1px 4px #7F35FF;
+    background-color: #7F35FF;
 }
 
 .pink-liner .btn-arrow {
     box-shadow: 1px 1px 4px #FF2CAA;
+    background-color: #FF2CAA;
 }
+.orange-liner .btn-arrow {
+    box-shadow: 1px 1px 4px #FFA726;
+    background-color: #FFA726;
+}
+.red-liner .btn-arrow {
+    box-shadow: 1px 1px 4px #FF5252;
+    background-color: #FF5252;
+}
+.teal-liner .btn-arrow {
+    box-shadow: 1px 1px 4px #1DE9B6;
+    background-color: #1DE9B6;
+}
+.blue-liner .btn-arrow {
+    box-shadow: 1px 1px 4px #2979FF;
+    background-color: #2979FF;
+}
+.indigo-liner .btn-arrow {
+    box-shadow: 1px 1px 4px #5C6BC0;
+    background-color: #5C6BC0;
+}
+
+.green-liner .btn-arrow {
+    box-shadow: 1px 1px 4px #1FF0FF;
+    background-color: #1FF0FF;
+}
+
 
 button {
     white-space: nowrap;
@@ -339,6 +418,15 @@ button {
     box-shadow: -2px -3px 3px #ffffff, 2px -3px 3px #ffffff;
 }
 
+.tabviews {
+    display: none !important;
+}
+
+.tabviews.active {
+    display: flex !important;
+    overflow: hidden;
+}
+
 .min-h {
     height: 400px;
 }
@@ -357,20 +445,7 @@ button {
     transform: skewX(-30deg);
 }
 
-.card-box {
-    border: 2px solid #0043ff;
-    box-shadow: 0 4px 4px #0043ff;
-}
 
-.card-box2 {
-    border: 2px solid #00FFC3;
-    box-shadow: 0 4px 4px #00FFC3;
-}
-
-.card-box3 {
-    border: 2px solid #FF0040;
-    box-shadow: 0 4px 4px #FF0040;
-}
 
 .fa-chevron-up {
     transform: rotate(180deg);
@@ -408,9 +483,11 @@ svg.box-stroke {
     top: 0;
     left: 0;
 }
-.rounded-lg-pill{
+
+.rounded-lg-pill {
     border-radius: 50rem;
 }
+
 @media (min-width : 1600px) {
     .container {
         max-width: 1560px !important;
@@ -488,10 +565,12 @@ svg.box-stroke {
     .text-skew {
         transform: skewX(-40deg);
     }
-    .rounded-lg-pill{
+
+    .rounded-lg-pill {
         border-radius: 1rem;
     }
-    .border-caruv{
+
+    .border-caruv {
         background-size: 0% 0% !important;
         background-repeat: no-repeat;
         background-position: center;

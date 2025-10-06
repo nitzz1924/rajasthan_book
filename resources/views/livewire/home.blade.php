@@ -16,54 +16,71 @@
                         </h1>
                         <div class="slide">
                             <div class="d-flex mainbox w-100">
-                                <div class="px-2 box active">
-                                    <div class="content pb-lg-5 pb-4 green-liner ">
+                                @php
+                                    $liners = [
+                                        'green-liner',
+                                        'yellow-liner',
+                                        'blue-liner',
+                                        'purple-liner',
+                                        'pink-liner',
+                                        'orange-liner',
+                                        'red-liner',
+                                        'teal-liner',
+                                        'blue-liner',
+                                        'indigo-liner',
+                                        'light-blue-liner'
+                                    ];
 
-                                        <div style="  box-shadow: 0px 0px 8px #1FF0FF;background-image: url('{{ asset('assets/img/hero/Rectangle 25.png') }}');background-size: cover;background-position: center;"
-                                            class="hero-img">
+                                @endphp
 
-                                        </div>
-                                        <div class="text-white mt-lg-5 mt-4 d-flex align-items-center">
-                                            <button class="btn-name py-lg-3 py-2  border-0 text-white  rounded-pill"
-                                                style="background-color: #208F97;"><svg class="me-2" width="30"
-                                                    height="30" viewBox="0 0 24 25" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M5 20.5H19M2 4.5L5 16.5H19L22 4.5L16 11.5L12 4.5L8 11.5L2 4.5Z"
-                                                        stroke="white" stroke-linecap="round" stroke-linejoin="round" />
-                                                </svg>
+                                @foreach ($games as $game)
+                                    @php
+                                        $linerClass = $liners[$loop->index];
+                                        // Use 'green-liner' for the first 5 games, then random for the rest
 
-                                                <span class="opacity-0">
-                                                    Kalyan
-                                                </span>
-                                            </button>
-                                            <button class="btn-arrow rounded-circle border-0  fs-3 text-white"
-                                                style="background-color: #208F97;"><i
-                                                    class="fa-solid fa-arrow-right"></i></button>
+                                    @endphp
+                                    <div class="px-2 box @if ($loop->first) active @endif">
+                                        <div class="content pb-lg-5 pb-4  {{ $linerClass }}">
+
+                                            <div style="background-image: url('{{ asset('assets/uploads/games/' . $game->image) }}');background-size: cover;background-position: center;"
+                                                class="hero-img btn-name">
+
+                                            </div>
+                                            <div class="text-white mt-lg-5 mt-4 d-flex align-items-center">
+                                                <button class="btn-name py-lg-3 py-2  border-0 text-white  rounded-pill">
+                                                    <img src="{{ asset('assets/img/svg/' . $game->icon) }}" alt=""
+                                                        style="width: 30px; height: 30px;">
+
+                                                    <span class="opacity-0">
+                                                        {{ $game->name }}
+                                                    </span>
+                                                </button>
+                                                <button class="btn-arrow rounded-circle border-0  fs-3 text-white"><i
+                                                        class="fa-solid fa-arrow-right"></i></button>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="px-2 box">
+                                @endforeach
+                                {{-- <div class="px-2 box">
                                     <div class="content  pb-lg-5 pb-4 pink-liner">
                                         <div style="   box-shadow: 0px 0px 8px #B334A5; background-image: url('{{ asset('assets/img/hero/Rectangle 25 (1).png') }}');background-size: cover;background-position: center;"
                                             class="hero-img">
                                         </div>
                                         <div class="text-white  mt-lg-5 mt-4 d-flex align-items-center">
                                             <button class="btn-name py-lg-3 py-2  border-0 text-white  rounded-pill"
-                                                style="background-color: #B334A5;"><svg class="me-2" width="30"
-                                                    height="30" viewBox="0 0 27 27" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
+                                                style="background-color: #B334A5;"><svg class="me-2" width="30" height="30"
+                                                    viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <path
                                                         d="M13.5 3.375L11.349 9.91462C11.2389 10.2493 11.0518 10.5535 10.8026 10.8026C10.5535 11.0518 10.2493 11.2389 9.91462 11.349L3.375 13.5L9.91462 15.651C10.2493 15.7611 10.5535 15.9482 10.8026 16.1974C11.0518 16.4465 11.2389 16.7507 11.349 17.0854L13.5 23.625L15.651 17.0854C15.7611 16.7507 15.9482 16.4465 16.1974 16.1974C16.4465 15.9482 16.7507 15.7611 17.0854 15.651L23.625 13.5L17.0854 11.349C16.7507 11.2389 16.4465 11.0518 16.1974 10.8026C15.9482 10.5535 15.7611 10.2493 15.651 9.91462L13.5 3.375Z"
                                                         stroke="white" stroke-linecap="round" stroke-linejoin="round" />
                                                     <path d="M5.625 3.375V7.875" stroke="white" stroke-linecap="round"
                                                         stroke-linejoin="round" />
-                                                    <path d="M21.375 19.125V23.625" stroke="white"
-                                                        stroke-linecap="round" stroke-linejoin="round" />
+                                                    <path d="M21.375 19.125V23.625" stroke="white" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
                                                     <path d="M3.375 5.625H7.875" stroke="white" stroke-linecap="round"
                                                         stroke-linejoin="round" />
-                                                    <path d="M19.125 21.375H23.625" stroke="white"
-                                                        stroke-linecap="round" stroke-linejoin="round" />
+                                                    <path d="M19.125 21.375H23.625" stroke="white" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
                                                 </svg>
                                                 <span class="opacity-0">
                                                     Main Game
@@ -83,14 +100,12 @@
 
                                         <div class="text-white  mt-lg-5 mt-4 d-flex align-items-center">
                                             <button class="btn-name py-lg-3 py-2  border-0 text-white  rounded-pill"
-                                                style="background-color: #CAB323;"><svg class="me-2" width="30"
-                                                    height="30" viewBox="0 0 19 19" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
+                                                style="background-color: #CAB323;"><svg class="me-2" width="30" height="30"
+                                                    viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <g clip-path="url(#clip0_258_2980)">
                                                         <path
                                                             d="M9.50008 0.791687V2.37502M9.50008 16.625V18.2084M3.34091 3.34085L4.46508 4.46502M14.5351 14.535L15.6593 15.6592M0.791748 9.50002H2.37508M16.6251 9.50002H18.2084M3.34091 15.6592L4.46508 14.535M14.5351 4.46502L15.6593 3.34085M13.4584 9.50002C13.4584 11.6861 11.6862 13.4584 9.50008 13.4584C7.31395 13.4584 5.54175 11.6861 5.54175 9.50002C5.54175 7.31389 7.31395 5.54169 9.50008 5.54169C11.6862 5.54169 13.4584 7.31389 13.4584 9.50002Z"
-                                                            stroke="white" stroke-linecap="round"
-                                                            stroke-linejoin="round" />
+                                                            stroke="white" stroke-linecap="round" stroke-linejoin="round" />
                                                     </g>
                                                     <defs>
                                                         <clipPath id="clip0_258_2980">
@@ -116,9 +131,8 @@
                                         </div>
                                         <div class="text-white  mt-lg-5 mt-4 d-flex align-items-center">
                                             <button class="btn-name py-lg-3 py-2  border-0 text-white  rounded-pill"
-                                                style="background-color: #1C99C8;"><svg class="me-2" width="30"
-                                                    height="30" viewBox="0 0 21 21" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
+                                                style="background-color: #1C99C8;"><svg class="me-2" width="30" height="30"
+                                                    viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <path
                                                         d="M18.375 11.1912C18.2374 12.6807 17.6784 14.1001 16.7635 15.2834C15.8486 16.4668 14.6156 17.3651 13.2088 17.8732C11.802 18.3814 10.2795 18.4784 8.8196 18.1528C7.35968 17.8273 6.02266 17.0927 4.96498 16.0351C3.90731 14.9774 3.17273 13.6404 2.8472 12.1804C2.52168 10.7205 2.61866 9.19807 3.12681 7.79126C3.63496 6.38445 4.53326 5.15145 5.7166 4.23653C6.89993 3.32162 8.31936 2.76264 9.80879 2.625C8.93677 3.80473 8.51715 5.25827 8.62625 6.72124C8.73535 8.18421 9.36592 9.55943 10.4033 10.5968C11.4406 11.6341 12.8158 12.2647 14.2788 12.3738C15.7418 12.4829 17.1953 12.0633 18.375 11.1912Z"
                                                         stroke="white" stroke-linecap="round" stroke-linejoin="round" />
@@ -141,14 +155,12 @@
 
                                         <div class="text-white  mt-lg-5 mt-4 d-flex align-items-center">
                                             <button class="btn-name py-lg-3 py-2  border-0 text-white  rounded-pill"
-                                                style="background-color: #B334A5;"><svg class="me-2" width="30"
-                                                    height="30" viewBox="0 0 17 17" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
+                                                style="background-color: #B334A5;"><svg class="me-2" width="30" height="30"
+                                                    viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <g clip-path="url(#clip0_258_3148)">
                                                         <path
                                                             d="M8.49992 0.708374V2.12504M8.49992 14.875V16.2917M2.98909 2.98921L3.99492 3.99504M13.0049 13.005L14.0108 14.0109M0.708252 8.50004H2.12492M14.8749 8.50004H16.2916M2.98909 14.0109L3.99492 13.005M13.0049 3.99504L14.0108 2.98921M12.0416 8.50004C12.0416 10.456 10.4559 12.0417 8.49992 12.0417C6.54391 12.0417 4.95825 10.456 4.95825 8.50004C4.95825 6.54403 6.54391 4.95837 8.49992 4.95837C10.4559 4.95837 12.0416 6.54403 12.0416 8.50004Z"
-                                                            stroke="white" stroke-linecap="round"
-                                                            stroke-linejoin="round" />
+                                                            stroke="white" stroke-linecap="round" stroke-linejoin="round" />
                                                     </g>
                                                     <defs>
                                                         <clipPath id="clip0_258_3148">
@@ -174,9 +186,8 @@
                                         </div>
                                         <div class="text-white  mt-lg-5 mt-4 d-flex align-items-center">
                                             <button class="btn-name py-lg-3 py-2  border-0 text-white  rounded-pill"
-                                                style="background-color: #CA9720;"><svg class="me-2" width="30"
-                                                    height="30" viewBox="0 0 21 21" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
+                                                style="background-color: #CA9720;"><svg class="me-2" width="30" height="30"
+                                                    viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <path
                                                         d="M18.375 11.1912C18.2374 12.6807 17.6784 14.1001 16.7635 15.2834C15.8486 16.4668 14.6156 17.3651 13.2088 17.8732C11.802 18.3814 10.2795 18.4784 8.8196 18.1528C7.35968 17.8273 6.02266 17.0927 4.96498 16.0351C3.90731 14.9774 3.17273 13.6404 2.8472 12.1804C2.52168 10.7205 2.61866 9.19807 3.12681 7.79126C3.63496 6.38445 4.53326 5.15145 5.7166 4.23653C6.89993 3.32162 8.31936 2.76264 9.80879 2.625C8.93677 3.80473 8.51715 5.25827 8.62625 6.72124C8.73535 8.18421 9.36592 9.55943 10.4033 10.5968C11.4406 11.6341 12.8158 12.2647 14.2788 12.3738C15.7418 12.4829 17.1953 12.0633 18.375 11.1912Z"
                                                         stroke="white" stroke-linecap="round" stroke-linejoin="round" />
@@ -199,9 +210,8 @@
                                         </div>
                                         <div class="text-white  mt-lg-5 mt-4 d-flex align-items-center">
                                             <button class="btn-name py-lg-3 py-2  border-0 text-white  rounded-pill"
-                                                style="background-color: #572AA4;"><svg class="me-2" width="30"
-                                                    height="30" viewBox="0 0 19 19" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
+                                                style="background-color: #572AA4;"><svg class="me-2" width="30" height="30"
+                                                    viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <path
                                                         d="M9.49992 4.74992V9.49992L12.6666 11.0833M17.4166 9.49992C17.4166 13.8722 13.8722 17.4166 9.49992 17.4166C5.12766 17.4166 1.58325 13.8722 1.58325 9.49992C1.58325 5.12766 5.12766 1.58325 9.49992 1.58325C13.8722 1.58325 17.4166 5.12766 17.4166 9.49992Z"
                                                         stroke="white" stroke-linecap="round" stroke-linejoin="round" />
@@ -215,7 +225,7 @@
                                                     class="fa-solid fa-arrow-right"></i></button>
                                         </div>
                                     </div>
-                                </div>
+                                </div> --}}
                             </div>
                         </div>
                         <P class="fs-5 mt-3">AI-powered predictions with Pattern Analysis, Hot/Cold Strategy, Final
@@ -254,7 +264,7 @@
                                 <button class="btn1 w-100 py-3 fs-4 text-gradient">Predict</button>
                             </div>
                         </div>
-                        <div class="col-lg-4 ">
+                        <div class="col-lg-4 pb-lg-5 ">
                             <div class="btn-wrapper2 w-100">
                                 <div class="blank2"></div>
                                 <div class="blank3"></div>
@@ -307,21 +317,30 @@
 
     </section>
 
-    <section class="my-5">
+    <section class="py-5 position-sticky top-0 z-1 bg-dark">
         <div class="container">
             <div class="row ">
-                <div class="col-lg-12 d-flex gap-3 overflow-auto text-white fs-4 justify-content-between">
-                    <div class="tabs active  rounded-pill px-5 py-3">Basic</div>
-                    <div class="tabs  rounded-pill px-5 py-3">Pattern</div>
-                    <div class="tabs  rounded-pill px-5 py-3">Hot/Cold</div>
-                    <div class="tabs  rounded-pill px-5 py-3">Final</div>
-                    <div class="tabs  rounded-pill px-5 py-3">Tomorrow</div>
+                <div class="col-12">
+                    <h1 class="display-6 fw-bold px-4 pb-3 text-white text-center">Kalyan Predictions</h1>
+                </div>
+                <div class="col-lg-12 d-flex gap-3 pt-3 overflow-auto text-white fs-4 justify-content-between">
+                    <div class="tabs active rounded-pill px-5 py-3">Basic</div>
+                    <div class="tabs rounded-pill px-5 py-3">Pattern</div>
+                    <div class="tabs rounded-pill px-5 py-3">Hot/Cold</div>
+                    <div class="tabs rounded-pill px-5 py-3">Final</div>
+                    <div class="tabs rounded-pill px-5 py-3">Tomorrow</div>
                 </div>
             </div>
-            <div class="row px-lg-0 px-3  pt-5 gap-lg-0 gap-5">
-                <div class="col-lg-4">
+
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="row px-lg-0 px-3 tabviews active pt-5 row-gap-5">
+                <div class="col-lg-4 pb-lg-5">
                     <div class="card-box rounded-5  overflow-hidden  d-flex flex-column min-h"
-                        style="background-color: #0043FF;">
+                        style="background-color: #0043FF;border: 2px solid #0043ff; box-shadow: 0 4px 4px #0043ff;">
 
                         <div class="card-content position-relative rounded-4 py-5 text-center text-white h-75 d-flex flex-column align-items-center justify-content-center mt-auto w-100"
                             style="background-color: rgb(var(--bs-dark-rgb))">
@@ -338,16 +357,16 @@
                     </div>
 
                 </div>
-                <div class="col-lg-4">
+                <div class="col-lg-4 pb-lg-5">
                     <div class="card-box2 rounded-5  overflow-hidden  d-flex flex-column min-h"
-                        style="background-color: #00FFC3;">
+                        style="background-color: #00FFC3;border: 2px solid #00FFC3; box-shadow: 0 4px 4px #00FFC3;">
 
                         <div class="card-content position-relative rounded-4 py-5 text-center text-white h-75 d-flex flex-column align-items-center justify-content-center mt-auto w-100"
                             style="background-color: rgb(var(--bs-dark-rgb))">
                             <div class="card-header1 position-absolute top-0 w-50 pe-5 py-1  result-text"
                                 style="background-color: #00FFC3;">
 
-                                <p class="text-skew fs-3">Single</p>
+                                <p class="text-skew text-black fs-3">Single</p>
                             </div>
                             <h1 class="display-1 fw-bold ">
                                 2
@@ -357,9 +376,9 @@
                     </div>
 
                 </div>
-                <div class="col-lg-4">
+                <div class="col-lg-4 pb-lg-5">
                     <div class="card-box3 rounded-5  overflow-hidden  d-flex flex-column min-h"
-                        style="background-color: #FF0040;">
+                        style="background-color: #FF0040;border: 2px solid #FF0040; box-shadow: 0 4px 4px #FFF0040;">
 
                         <div class="card-content position-relative rounded-4 py-5  text-center text-white h-75 d-flex flex-column align-items-center justify-content-center mt-auto w-100"
                             style="background-color: rgb(var(--bs-dark-rgb))">
@@ -377,6 +396,288 @@
 
                 </div>
             </div>
+            <div class="row px-lg-0 px-3 tabviews  pt-5 gap-lg-0 gap-5">
+                <div class="col-lg-4 pb-lg-5">
+                    <div class="card-box rounded-5  overflow-hidden  d-flex flex-column min-h"
+                        style="background-color: #AE00FF;border: 2px solid #AE00FF; box-shadow: 0 4px 4px #AE00FF;">
+
+                        <div class="card-content position-relative rounded-4 py-5 text-center text-white h-75 d-flex flex-column align-items-center justify-content-center mt-auto w-100"
+                            style="background-color: rgb(var(--bs-dark-rgb))">
+                            <div class="card-header1 position-absolute top-0 w-50 pe-5 py-1  result-text"
+                                style="background-color: #AE00FF;">
+
+                                <p class="text-skew fs-3">Open Panna</p>
+                            </div>
+                            <h1 class="display-1 fw-bold ">
+                                304
+                            </h1>
+                            <p class="fs-4">Sum: 7 - Final: 7</p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-lg-4 pb-lg-5">
+                    <div class="card-box2 rounded-5  overflow-hidden  d-flex flex-column min-h"
+                        style="background-color: #FF3C00;border: 2px solid #FF3C00; box-shadow: 0 4px 4px #FF3C00;">
+
+                        <div class="card-content position-relative rounded-4 py-5 text-center text-white h-75 d-flex flex-column align-items-center justify-content-center mt-auto w-100"
+                            style="background-color: rgb(var(--bs-dark-rgb))">
+                            <div class="card-header1 position-absolute top-0 w-50 pe-5 py-1  result-text"
+                                style="background-color: #FF3C00;">
+
+                                <p class="text-skew fs-3">Jodi</p>
+                            </div>
+                            <h1 class="display-1 fw-bold ">
+                                77
+                            </h1>
+                            <p class="fs-4">Open-Close Combination</p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-lg-4 pb-lg-5">
+                    <div class="card-box3 rounded-5  overflow-hidden  d-flex flex-column min-h"
+                        style="background-color: #0095FF;border: 2px solid #0095FF; box-shadow: 0 4px 4px #0095FF;">
+
+                        <div class="card-content position-relative rounded-4 py-5  text-center text-white h-75 d-flex flex-column align-items-center justify-content-center mt-auto w-100"
+                            style="background-color: rgb(var(--bs-dark-rgb))">
+                            <div class="card-header1 position-absolute top-0 w-50  pe-5 py-1  result-text"
+                                style="background-color: #0095FF;">
+
+                                <p class="text-skew fs-3">Close Panna</p>
+                            </div>
+                            <h1 class="display-1 fw-bold ">
+                                634
+                            </h1>
+                            <p class="fs-4">Sum: 13 - Final:3</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-12 text-center mb-5 py-5 rounded-5" style="background-color: #0A0A45;">
+                    <div class="text-white d-flex  align-items-center justify-content-center mb-4">
+                        <h2 class="fw-normal">
+                            <svg width="29" height="19" viewBox="0 0 29 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M25.9914 5.64448C25.9192 5.74914 25.8597 5.86682 25.7731 5.95657C22.9018 8.93382 20.0281 11.9087 17.1541 14.8832C16.3447 15.721 15.5702 15.7239 14.7671 14.8917C13.3269 13.3994 11.8875 11.9063 10.4499 10.4115C10.3626 10.3207 10.2934 10.2114 10.0672 10.0404C10.0083 10.1554 9.9721 10.2937 9.88716 10.382C7.45878 12.9063 5.02344 15.4234 2.59506 17.9476C2.18095 18.3781 1.70828 18.6005 1.12516 18.4561C0.0255121 18.1838 -0.373233 16.8095 0.405511 15.9602C0.950849 15.3654 1.52335 14.7973 2.08401 14.2176C4.38271 11.8407 6.68132 9.46384 8.98032 7.08728C9.76051 6.28075 10.5555 6.28269 11.3409 7.09593C12.7897 8.59591 14.2377 10.0966 15.6822 11.6009C15.769 11.6913 15.822 11.8165 15.8825 11.9122C18.6208 9.08086 21.2871 6.32392 23.994 3.52505C23.8592 3.51808 23.7462 3.50735 23.6332 3.50717C22.5458 3.50576 21.4582 3.51728 20.371 3.50285C19.3163 3.48885 18.6233 2.53987 18.9246 1.54993C19.1062 0.953074 19.6296 0.511823 20.2392 0.509174C22.6972 0.49858 25.1553 0.494739 27.6132 0.510984C28.3629 0.515928 28.9832 1.15569 28.9881 1.93101C29.0039 4.48401 29.0043 7.03723 28.9873 9.59018C28.982 10.3825 28.3328 10.9835 27.5641 10.9873C26.7785 10.9912 26.1351 10.3853 26.1201 9.57464C26.0986 8.41558 26.1122 7.25587 26.1109 6.09641C26.1108 5.971 26.1109 5.84564 26.1109 5.72023C26.071 5.69498 26.0312 5.66973 25.9914 5.64448Z"
+                                    fill="#00FFC3" />
+                            </svg>
+
+
+                            Pattern: Double Digit Jodi + Low Range
+                        </h2>
+                    </div>
+                    <div> <span class="text-white rounded-pill py-2 px-4" style="background-color: #080316">Confidence:
+                            85%</span></div>
+
+                </div>
+            </div>
+            <div class="row px-lg-0 px-3 tabviews pt-5 gap-lg-0 gap-5">
+                <div class="col-lg-6 pb-lg-5">
+                    <div class="card-box rounded-5  overflow-hidden  d-flex flex-column min-h"
+                        style="background-color: #7E15FF;border: 2px solid #7E15FF; box-shadow: 0 4px 4px #7E15FF;">
+                        <h1 class="text-white text-end pe-5 pt-4">Hot Strategy</h1>
+                        <div class="card-content position-relative rounded-4 py-5 text-center text-white h-75 d-flex flex-column align-items-center justify-content-center mt-auto w-100"
+                            style="background-color: rgb(var(--bs-dark-rgb))">
+                            <div class="card-header1 position-absolute top-0 w-50 pe-5 py-1  result-text"
+                                style="background-color: #7E15FF;">
+
+                                <p class="text-skew fs-6">Cold Numbers: [2, 7, 0]</p>
+                            </div>
+                            <h1 class="display-1 fw-bold ">
+                                304
+                            </h1>
+                            <p class="fs-4">Sum: 7 - Final: 7</p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-lg-6 pb-lg-5">
+                    <div class="card-box rounded-5  overflow-hidden  d-flex flex-column min-h"
+                        style="background-color: #FF9500;border: 2px solid #FF9500; box-shadow: 0 4px 4px #FF9500;">
+                        <h1 class="text-white text-end pe-5 pt-4">Cold Strategy</h1>
+                        <div class="card-content position-relative rounded-4 py-5 text-center text-white h-75 d-flex flex-column align-items-center justify-content-center mt-auto w-100"
+                            style="background-color: rgb(var(--bs-dark-rgb))">
+                            <div class="card-header1 position-absolute top-0 w-50 pe-5 py-1  result-text"
+                                style="background-color: #FF9500;">
+
+                                <p class="text-skew fs-6">Cold Numbers: [6, 8, 9]</p>
+                            </div>
+                            <h1 class="display-1 fw-bold ">
+                                304
+                            </h1>
+                            <p class="fs-4">Sum: 7 - Final: 7</p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-12 text-center mb-5 py-5 rounded-5" style="background-color: #450A20;">
+                    <div class="text-white d-flex  align-items-center justify-content-center mb-4">
+                        <h2 class="fw-normal">
+                            <svg width="31" height="19" viewBox="0 0 31 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M2 10.1923H6.46255C6.85553 10.1923 7.21209 9.96213 7.37387 9.60399L10.4766 2.73561C10.8456 1.91875 12.0201 1.96249 12.3273 2.80453L17.2812 16.3819C17.5785 17.1966 18.701 17.2725 19.1053 16.5053L22.1511 10.7261C22.3241 10.3978 22.6647 10.1923 23.0358 10.1923H29"
+                                    stroke="#FF156C" stroke-width="3" stroke-linecap="round" />
+                            </svg>
+
+
+
+                            Strategy: Hot Numbers Strategy
+                        </h2>
+                    </div>
+                    <div> <span class="text-white rounded-pill py-2 px-4" style="background-color: #2C0614">Confidence:
+                            75%</span></div>
+
+                </div>
+            </div>
+            <div class="row px-lg-0 px-3 tabviews  pt-5 gap-lg-0 gap-5">
+                <div class="col-lg-4 pb-lg-5">
+                    <div class="card-box rounded-5  overflow-hidden  d-flex flex-column min-h"
+                        style="background-color: #1810FF;border: 2px solid #1810FF; box-shadow: 0 4px 4px #1810FF;">
+
+                        <div class="card-content position-relative rounded-4 py-5 text-center text-white h-75 d-flex flex-column align-items-center justify-content-center mt-auto w-100"
+                            style="background-color: rgb(var(--bs-dark-rgb))">
+                            <div class="card-header1 position-absolute top-0 w-50 pe-5 py-1  result-text"
+                                style="background-color: #1810FF;">
+
+                                <p class="text-skew fs-3">Final Pair</p>
+                            </div>
+                            <h1 class="display-1 fw-bold ">
+                                70
+                            </h1>
+                            <p class="fs-4">Multi-Method Calculation</p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-lg-4 pb-lg-5">
+                    <div class="card-box2 rounded-5  overflow-hidden  d-flex flex-column min-h"
+                        style="background-color: #FFF600;border: 2px solid #FFF600; box-shadow: 0 4px 4px #FFF600;">
+
+                        <div class="card-content position-relative rounded-4 py-5 text-center text-white h-75 d-flex flex-column align-items-center justify-content-center mt-auto w-100"
+                            style="background-color: rgb(var(--bs-dark-rgb))">
+                            <div class="card-header1 position-absolute top-0 w-50 pe-5 py-1  result-text"
+                                style="background-color: #FFF600;">
+
+                                <p class="text-skew text-black fs-3">Final Single</p>
+                            </div>
+                            <h1 class="display-1 fw-bold ">
+                                0
+                            </h1>
+                            <p class="fs-4">Primary Final Digit</p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-lg-4 pb-lg-5">
+                    <div class="card-box3 rounded-5  overflow-hidden  d-flex flex-column min-h"
+                        style="background-color: #FF1500;border: 2px solid #FF1500; box-shadow: 0 4px 4px #FF1500;">
+
+                        <div class="card-content position-relative rounded-4 py-5  text-center text-white h-75 d-flex flex-column align-items-center justify-content-center mt-auto w-100"
+                            style="background-color: rgb(var(--bs-dark-rgb))">
+                            <div class="card-header1 position-absolute top-0 w-50  pe-5 py-1  result-text"
+                                style="background-color: #FF1500;">
+
+                                <p class="text-skew fs-3">Final Panna</p>
+                            </div>
+                            <h1 class="display-1 fw-bold ">
+                                720
+                            </h1>
+                            <p class="fs-4">Final Number Strategy</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-12 text-center mb-5 py-5 rounded-5" style="background-color: #290A45;">
+                    <div class="text-white d-flex  align-items-center justify-content-center mb-4">
+                        <h2 class="fw-normal">
+                            <svg width="29" height="19" viewBox="0 0 29 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M25.9914 5.64448C25.9192 5.74914 25.8597 5.86682 25.7731 5.95657C22.9018 8.93382 20.0281 11.9087 17.1541 14.8832C16.3447 15.721 15.5702 15.7239 14.7671 14.8917C13.3269 13.3994 11.8875 11.9063 10.4499 10.4115C10.3626 10.3207 10.2934 10.2114 10.0672 10.0404C10.0083 10.1554 9.9721 10.2937 9.88716 10.382C7.45878 12.9063 5.02344 15.4234 2.59506 17.9476C2.18095 18.3781 1.70828 18.6005 1.12516 18.4561C0.0255121 18.1838 -0.373233 16.8095 0.405511 15.9602C0.950849 15.3654 1.52335 14.7973 2.08401 14.2176C4.38271 11.8407 6.68132 9.46384 8.98032 7.08728C9.76051 6.28075 10.5555 6.28269 11.3409 7.09593C12.7897 8.59591 14.2377 10.0966 15.6822 11.6009C15.769 11.6913 15.822 11.8165 15.8825 11.9122C18.6208 9.08086 21.2871 6.32392 23.994 3.52505C23.8592 3.51808 23.7462 3.50735 23.6332 3.50717C22.5458 3.50576 21.4582 3.51728 20.371 3.50285C19.3163 3.48885 18.6233 2.53987 18.9246 1.54993C19.1062 0.953074 19.6296 0.511823 20.2392 0.509174C22.6972 0.49858 25.1553 0.494739 27.6132 0.510984C28.3629 0.515928 28.9832 1.15569 28.9881 1.93101C29.0039 4.48401 29.0043 7.03723 28.9873 9.59018C28.982 10.3825 28.3328 10.9835 27.5641 10.9873C26.7785 10.9912 26.1351 10.3853 26.1201 9.57464C26.0986 8.41558 26.1122 7.25587 26.1109 6.09641C26.1108 5.971 26.1109 5.84564 26.1109 5.72023C26.071 5.69498 26.0312 5.66973 25.9914 5.64448Z"
+                                    fill="#9219FF" />
+                            </svg>
+
+
+
+                            Final Digit: 0
+                        </h2>
+                    </div>
+                    <div> <span class="text-white rounded-pill py-2 px-4" style="background-color: #1D0632">Confidence:
+                            85%</span>
+                        <span class="text-white rounded-pill py-2 px-4" style="background-color: #1D0632">Alternatives: [1,
+                            9, 2]</span>
+                    </div>
+
+                </div>
+            </div>
+            <div class="row px-lg-0 px-3 tabviews  pt-5 gap-lg-0 gap-5">
+                <div class="col-lg-6 pb-lg-5">
+                    <div class="card-box rounded-5  overflow-hidden  d-flex flex-column min-h"
+                        style="background-color: #7E15FF;border: 2px solid #7E15FF; box-shadow: 0 4px 4px #7E15FF;">
+                        <div class="card-content position-relative rounded-4 py-5 text-center text-white h-75 d-flex flex-column align-items-center justify-content-center mt-auto w-100"
+                            style="background-color: rgb(var(--bs-dark-rgb))">
+                            <div class="card-header1 position-absolute top-0 w-50 pe-5 py-1  result-text"
+                                style="background-color: #7E15FF;">
+
+                                <p class="text-skew fs-3">Predicted Open Panna</p>
+                            </div>
+                            <h1 class="display-1 fw-bold ">
+                                502
+                            </h1>
+                            <p class="fs-4 mb-0">Digits: 5 (odd), 0 (even), 2 (even)</p>
+                            <p class="fs-4">Sum: 7 - Open Total: 7</p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-lg-6 pb-lg-5">
+                    <div class="card-box rounded-5  overflow-hidden  d-flex flex-column min-h"
+                        style="background-color: #FF9500;border: 2px solid #FF9500; box-shadow: 0 4px 4px #FF9500;">
+                        <div class="card-content position-relative rounded-4 py-5 text-center text-white h-75 d-flex flex-column align-items-center justify-content-center mt-auto w-100"
+                            style="background-color: rgb(var(--bs-dark-rgb))">
+                            <div class="card-header1 position-absolute top-0 w-50 pe-5 py-1  result-text"
+                                style="background-color: #FF9500;">
+
+                                <p class="text-skew fs-3">Predicted Close Panna</p>
+                            </div>
+                            <h1 class="display-1 fw-bold ">
+                                476
+                            </h1>
+                            <p class="fs-4 mb-0">Digits: 4 (odd), 7 (even), 6 (even)</p>
+                            <p class="fs-4">Sum: 17 - Close Total: 7</p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-12 text-center mb-5 py-5 rounded-5" style="background-color: #450A20;">
+                    <div class="text-white d-flex  align-items-center justify-content-center mb-4">
+                        <h2 class="fw-normal">
+                            <svg width="31" height="19" viewBox="0 0 31 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M2 10.1923H6.46255C6.85553 10.1923 7.21209 9.96213 7.37387 9.60399L10.4766 2.73561C10.8456 1.91875 12.0201 1.96249 12.3273 2.80453L17.2812 16.3819C17.5785 17.1966 18.701 17.2725 19.1053 16.5053L22.1511 10.7261C22.3241 10.3978 22.6647 10.1923 23.0358 10.1923H29"
+                                    stroke="#FF156C" stroke-width="3" stroke-linecap="round" />
+                            </svg>
+
+
+
+                            Final Simulation Result
+                        </h2>
+                    </div>
+                    <div class="text-white col-10 mx-auto py-3 rounded-4 d-flex border align-items-center justify-content-center mb-4">
+                        <h1 class="display-5 fw-bold ">502-7 - 476-7</h1>
+                    </div>
+                    <div> <span class="text-white rounded-pill py-2 px-4" style="background-color: #2C0614">Confidence:
+                            75%</span>
+                        <span class="text-white rounded-pill py-2 px-4" style="background-color: #2C0614">Educational
+                            Simulation</span>
+                    </div>
+                    <div class="mt-3"> <span class="text-white">Show Tomorrow Analysis</span>
+                    </div>
+
+                </div>
+            </div>
         </div>
     </section>
 
@@ -384,10 +685,7 @@
         <div class="container">
             <div class="row px-lg-0 px-3">
                 <div class=" rounded-5 overflow-hidden p-lg-5" style="background-color: #0D0A1D;">
-
-
-                    <div
-                        class="d-flex flex-column  flex-lg-row  justify-content-lg-between align-items-center text-white">
+                    <div class="d-flex flex-column  flex-lg-row  justify-content-lg-between align-items-center text-white">
                         <h1 class="display-5 py-lg-4 py-3 mb-0 fw-medium">Prediction History</h1>
                         <div class=" d-flex">
                             <button class="h-100 px-lg-3 py-lg-3 py-1 px-2  fs-5 allgame border rounded-3">
@@ -436,8 +734,7 @@
                                             <div>
                                                 <svg class="me-lg-2 me-1" width="30" height="30" viewBox="0 0 24 25"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M5 20.5H19M2 4.5L5 16.5H19L22 4.5L16 11.5L12 4.5L8 11.5L2 4.5Z"
+                                                    <path d="M5 20.5H19M2 4.5L5 16.5H19L22 4.5L16 11.5L12 4.5L8 11.5L2 4.5Z"
                                                         stroke="white" stroke-linecap="round" stroke-linejoin="round" />
                                                 </svg>
                                                 <span>Kalyan</span>
@@ -451,8 +748,7 @@
                                                 </svg>
                                                 21/06/2025, 13:23:16</span>
                                         </div>
-                                        <div
-                                            class="d-flex gap-3 mt-2 mt-lg-0 align-items-center justify-content-between">
+                                        <div class="d-flex gap-3 mt-2 mt-lg-0 align-items-center justify-content-between">
                                             <button class=" d-lg-none  px-lg-4 px-3 rounded-pill border-0 text-white"
                                                 style="background-color: #EAB308;">72</button>
                                             <span>Pair: 72</span>
@@ -460,10 +756,9 @@
                                             <span>Panna: 729</span>
                                         </div>
                                     </div>
-
                                 </div>
                             </div>
-                              <div class="col-12 px-2">
+                            <div class="col-12 px-2">
                                 <div class="text-white  flex-shrink-0 d-lg-none d-flex justify-content-between bg-dark mt-lg-3 my-3 fs-lg-5 small rounded-lg-pill shadow p-lg-4 p-3"
                                     style="background-color: #080316;">
                                     <div class="d-lg-flex gap-3 ">
@@ -471,8 +766,7 @@
                                             <div>
                                                 <svg class="me-lg-2 me-1" width="30" height="30" viewBox="0 0 24 25"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M5 20.5H19M2 4.5L5 16.5H19L22 4.5L16 11.5L12 4.5L8 11.5L2 4.5Z"
+                                                    <path d="M5 20.5H19M2 4.5L5 16.5H19L22 4.5L16 11.5L12 4.5L8 11.5L2 4.5Z"
                                                         stroke="white" stroke-linecap="round" stroke-linejoin="round" />
                                                 </svg>
                                                 <span>Kalyan</span>
@@ -486,8 +780,7 @@
                                                 </svg>
                                                 21/06/2025, 13:23:16</span>
                                         </div>
-                                        <div
-                                            class="d-flex gap-3 mt-2 mt-lg-0 align-items-center justify-content-between">
+                                        <div class="d-flex gap-3 mt-2 mt-lg-0 align-items-center justify-content-between">
                                             <button class=" d-lg-none  px-lg-4 px-3 rounded-pill border-0 text-white"
                                                 style="background-color: #EAB308;">72</button>
                                             <span>Pair: 72</span>

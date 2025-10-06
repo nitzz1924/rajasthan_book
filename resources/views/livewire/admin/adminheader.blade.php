@@ -340,211 +340,7 @@
     <!-- ------------------------------- -->
     <!-- apps Dropdown in Small screen -->
     <!-- ------------------------------- -->
-    <!--  Mobilenavbar -->
-    <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="mobilenavbar"
-      aria-labelledby="offcanvasWithBothOptionsLabel">
-      <nav class="sidebar-nav scroll-sidebar">
-        <div class="offcanvas-header justify-content-between">
-          <img src="../assets/images/logos/favicon.ico" alt="modernize-img" class="img-fluid">
-          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body h-n80" data-simplebar="init">
-          <div class="simplebar-wrapper" style="margin: -16px;">
-            <div class="simplebar-height-auto-observer-wrapper">
-              <div class="simplebar-height-auto-observer"></div>
-            </div>
-            <div class="simplebar-mask">
-              <div class="simplebar-offset" style="right: 0px; bottom: 0px;">
-                <div class="simplebar-content-wrapper" tabindex="0" role="region" aria-label="scrollable content"
-                  style="height: auto; overflow: hidden;">
-                  <div class="simplebar-content" style="padding: 16px;">
-                    <ul id="sidebarnav">
-                      <li class="sidebar-item">
-                        <a class="sidebar-link has-arrow" href="javascript:void(0)" aria-expanded="false">
-                          <span>
-                            <i class="ti ti-apps"></i>
-                          </span>
-                          <span class="hide-menu">Apps</span>
-                        </a>
-                        <ul aria-expanded="false" class="collapse first-level my-3">
-                          <li class="sidebar-item py-2">
-                            <a href="../main/app-chat.html" class="d-flex align-items-center">
-                              <div
-                                class="text-bg-light rounded-1 me-3 p-6 d-flex align-items-center justify-content-center">
-                                <img src="../assets/images/svgs/icon-dd-chat.svg" alt="modernize-img" class="img-fluid"
-                                  width="24" height="24">
-                              </div>
-                              <div>
-                                <h6 class="mb-1 bg-hover-primary">Chat Application</h6>
-                                <span class="fs-2 d-block text-muted">New messages arrived</span>
-                              </div>
-                            </a>
-                          </li>
-                          <li class="sidebar-item py-2">
-                            <a href="../main/app-invoice.html" class="d-flex align-items-center">
-                              <div
-                                class="text-bg-light rounded-1 me-3 p-6 d-flex align-items-center justify-content-center">
-                                <img src="../assets/images/svgs/icon-dd-invoice.svg" alt="modernize-img"
-                                  class="img-fluid" width="24" height="24">
-                              </div>
-                              <div>
-                                <h6 class="mb-1 bg-hover-primary">Invoice App</h6>
-                                <span class="fs-2 d-block text-muted">Get latest invoice</span>
-                              </div>
-                            </a>
-                          </li>
-                          <li class="sidebar-item py-2">
-                            <a href="../main/app-cotact.html" class="d-flex align-items-center">
-                              <div
-                                class="text-bg-light rounded-1 me-3 p-6 d-flex align-items-center justify-content-center">
-                                <img src="../assets/images/svgs/icon-dd-mobile.svg" alt="modernize-img"
-                                  class="img-fluid" width="24" height="24">
-                              </div>
-                              <div>
-                                <h6 class="mb-1 bg-hover-primary">Contact Application</h6>
-                                <span class="fs-2 d-block text-muted">2 Unsaved Contacts</span>
-                              </div>
-                            </a>
-                          </li>
-                          <li class="sidebar-item py-2">
-                            <a href="../main/app-email.html" class="d-flex align-items-center">
-                              <div
-                                class="text-bg-light rounded-1 me-3 p-6 d-flex align-items-center justify-content-center">
-                                <img src="../assets/images/svgs/icon-dd-message-box.svg" alt="modernize-img"
-                                  class="img-fluid" width="24" height="24">
-                              </div>
-                              <div>
-                                <h6 class="mb-1 bg-hover-primary">Email App</h6>
-                                <span class="fs-2 d-block text-muted">Get new emails</span>
-                              </div>
-                            </a>
-                          </li>
-                          <li class="sidebar-item py-2">
-                            <a href="../main/page-user-profile.html" class="d-flex align-items-center">
-                              <div
-                                class="text-bg-light rounded-1 me-3 p-6 d-flex align-items-center justify-content-center">
-                                <img src="../assets/images/svgs/icon-dd-cart.svg" alt="modernize-img" class="img-fluid"
-                                  width="24" height="24">
-                              </div>
-                              <div>
-                                <h6 class="mb-1 bg-hover-primary">User Profile</h6>
-                                <span class="fs-2 d-block text-muted">learn more information</span>
-                              </div>
-                            </a>
-                          </li>
-                          <li class="sidebar-item py-2">
-                            <a href="../main/app-calendar.html" class="d-flex align-items-center">
-                              <div
-                                class="text-bg-light rounded-1 me-3 p-6 d-flex align-items-center justify-content-center">
-                                <img src="../assets/images/svgs/icon-dd-date.svg" alt="modernize-img" class="img-fluid"
-                                  width="24" height="24">
-                              </div>
-                              <div>
-                                <h6 class="mb-1 bg-hover-primary">Calendar App</h6>
-                                <span class="fs-2 d-block text-muted">Get dates</span>
-                              </div>
-                            </a>
-                          </li>
-                          <li class="sidebar-item py-2">
-                            <a href="../main/app-contact2.html" class="d-flex align-items-center">
-                              <div
-                                class="text-bg-light rounded-1 me-3 p-6 d-flex align-items-center justify-content-center">
-                                <img src="../assets/images/svgs/icon-dd-lifebuoy.svg" alt="modernize-img"
-                                  class="img-fluid" width="24" height="24">
-                              </div>
-                              <div>
-                                <h6 class="mb-1 bg-hover-primary">Contact List Table</h6>
-                                <span class="fs-2 d-block text-muted">Add new contact</span>
-                              </div>
-                            </a>
-                          </li>
-                          <li class="sidebar-item py-2">
-                            <a href="../main/app-notes.html" class="d-flex align-items-center">
-                              <div
-                                class="text-bg-light rounded-1 me-3 p-6 d-flex align-items-center justify-content-center">
-                                <img src="../assets/images/svgs/icon-dd-application.svg" alt="modernize-img"
-                                  class="img-fluid" width="24" height="24">
-                              </div>
-                              <div>
-                                <h6 class="mb-1 bg-hover-primary">Notes Application</h6>
-                                <span class="fs-2 d-block text-muted">To-do and Daily tasks</span>
-                              </div>
-                            </a>
-                          </li>
-                          <ul class="px-8 mt-7 mb-4">
-                            <li class="sidebar-item mb-3">
-                              <h5 class="fs-5 fw-semibold">Quick Links</h5>
-                            </li>
-                            <li class="sidebar-item py-2">
-                              <a class="fw-semibold text-dark" href="../main/page-pricing.html">Pricing Page</a>
-                            </li>
-                            <li class="sidebar-item py-2">
-                              <a class="fw-semibold text-dark" href="../main/authentication-login.html">Authentication
-                                Design</a>
-                            </li>
-                            <li class="sidebar-item py-2">
-                              <a class="fw-semibold text-dark" href="../main/authentication-register.html">Register
-                                Now</a>
-                            </li>
-                            <li class="sidebar-item py-2">
-                              <a class="fw-semibold text-dark" href="../main/authentication-error.html">404 Error
-                                Page</a>
-                            </li>
-                            <li class="sidebar-item py-2">
-                              <a class="fw-semibold text-dark" href="../main/app-notes.html">Notes App</a>
-                            </li>
-                            <li class="sidebar-item py-2">
-                              <a class="fw-semibold text-dark" href="../main/page-user-profile.html">User
-                                Application</a>
-                            </li>
-                            <li class="sidebar-item py-2">
-                              <a class="fw-semibold text-dark" href="../main/page-account-settings.html">Account
-                                Settings</a>
-                            </li>
-                          </ul>
-                        </ul>
-                      </li>
-                      <li class="sidebar-item">
-                        <a class="sidebar-link" href="../main/app-chat.html" aria-expanded="false">
-                          <span>
-                            <i class="ti ti-message-dots"></i>
-                          </span>
-                          <span class="hide-menu">Chat</span>
-                        </a>
-                      </li>
-                      <li class="sidebar-item">
-                        <a class="sidebar-link" href="../main/app-calendar.html" aria-expanded="false">
-                          <span>
-                            <i class="ti ti-calendar"></i>
-                          </span>
-                          <span class="hide-menu">Calendar</span>
-                        </a>
-                      </li>
-                      <li class="sidebar-item">
-                        <a class="sidebar-link" href="../main/app-email.html" aria-expanded="false">
-                          <span>
-                            <i class="ti ti-mail"></i>
-                          </span>
-                          <span class="hide-menu">Email</span>
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="simplebar-placeholder" style="width: 0px; height: 0px;"></div>
-          </div>
-          <div class="simplebar-track simplebar-horizontal" style="visibility: hidden;">
-            <div class="simplebar-scrollbar" style="width: 0px; transform: translate3d(0px, 0px, 0px); display: none;">
-            </div>
-          </div>
-          <div class="simplebar-track simplebar-vertical" style="visibility: hidden;">
-            <div class="simplebar-scrollbar" style="height: 0px; display: none;"></div>
-          </div>
-        </div>
-      </nav>
-    </div>
+
   </div>
   <div class="app-header with-horizontal">
     <nav class="navbar navbar-expand-xl container-fluid p-0">
@@ -555,8 +351,7 @@
           </a>
         </li>
         <li class="nav-item d-none d-xl-block">
-          <a href="" class="text-nowrap nav-link"
-            style="color: #0F9A9F; font-size: x-large; font-weight: 700;">
+          <a href="" class="text-nowrap nav-link" style="color: #0F9A9F; font-size: x-large; font-weight: 700;">
             ADMIN PANEL
           </a>
         </li>
@@ -601,8 +396,7 @@
                 <div class="message-body">
 
                   <!-- My Profile -->
-                  <a href=""
-                    class="d-flex align-items-center gap-2 py-3 px-4 dropdown-item">
+                  <a href="" class="d-flex align-items-center gap-2 py-3 px-4 dropdown-item">
                     <i class="ti ti-user fs-4"></i>
                     <p class="mb-0 fs-3">My Profile</p>
                   </a>
@@ -647,8 +441,22 @@
             <span class="hide-menu">Dashboard</span>
           </a>
         </li>
-
-
+        <li class="sidebar-item">
+          <a class="sidebar-link" href="{{ Route('admin.users') }}" aria-expanded="false">
+            <span>
+              <i class="ti ti-layout-grid"></i>
+            </span>
+            <span class="hide-menu">All Users</span>
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a class="sidebar-link" href="{{ Route('admin.gamelist') }}" aria-expanded="false">
+            <span>
+              <i class="ti ti-layout-grid"></i>
+            </span>
+            <span class="hide-menu">All Games</span>
+          </a>
+        </li>
       </ul>
     </nav>
     <!-- End Sidebar navigation -->

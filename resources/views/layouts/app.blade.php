@@ -47,7 +47,7 @@
 </head>
 
 <body>
- 
+
 
   <div id="main-wrapper">
     <aside class="left-sidebar with-vertical">
@@ -70,6 +70,30 @@
             <li class="nav-small-cap">
               <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
               <span class="hide-menu">Menu</span>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="{{ Route('dashboard') }}" aria-expanded="false">
+                <span>
+                  <i class="ti ti-layout-grid"></i>
+                </span>
+                <span class="hide-menu">Dashboard</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="{{ Route('admin.users') }}" aria-expanded="false">
+                <span>
+                  <i class="ti ti-layout-grid"></i>
+                </span>
+                <span class="hide-menu">All Users</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="{{ Route('admin.addgames') }}" aria-expanded="false">
+                <span>
+                  <i class="ti ti-layout-grid"></i>
+                </span>
+                <span class="hide-menu">All Games</span>
+              </a>
             </li>
           </ul>
         </nav>
@@ -166,41 +190,10 @@
     }).trigger('blur');
 
   </script>
-  @if (session('success'))
-    <script>
-      // Display SweetAlert for success message
-      Swal.fire({
-        title: "Success!"
-        , text: "{{ session('success') }}"
-        , icon: "success"
-        , confirmButtonClass: "btn btn-primary w-xs me-2 mt-2"
-        , buttonsStyling: true
-        , showCancelButton: true
-        , showCloseButton: true
-        ,
-      });
+  <script src="{{ asset('adminAssets/js/jquery.dataTables.min.js') }}"></script>
+  <script src="{{ asset('adminAssets/js/datatable-basic.init.js') }}"></script>
 
-    </script>
-  @endif
 
-  @if (session('error'))
-    <script>
-      // Display SweetAlert for error message
-      Swal.fire({
-        title: "Error!"
-        , text: "{{ session('error') }}"
-        , icon: "error"
-        , confirmButtonClass: "btn btn-primary w-xs me-2 mt-2"
-        , buttonsStyling: true
-        , showCloseButton: true
-        ,
-      });
-
-    </script>
-  @endif
-  @stack('modals')
-
-  @livewireScripts
 </body>
 
 </html>

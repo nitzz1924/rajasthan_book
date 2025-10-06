@@ -2,6 +2,9 @@ const box = document.querySelectorAll('.box');
 const tabs = document.querySelectorAll('.tabs');
 const track = document.querySelectorAll('.mainbox');
 const slider = document.querySelectorAll('.slide');
+//tab functionality
+const tabbtn = document.querySelectorAll('.tabs');
+const tabview = document.querySelectorAll('.tabviews');
 let count;
 let runauto;
    let isDragging = false;
@@ -117,8 +120,12 @@ updateSVG(mq);
 
 tabs.forEach((item, index) => {
     item.addEventListener('click', () => {
-        tabs.forEach(i => i.classList.remove('active'));
+        tabs.forEach((i, index1) => { 
+            i.classList.remove('active') 
+            tabview[index1].classList.remove('active');
+        });
         tabs[index].classList.add('active');
+        tabview[index].classList.add('active');
     });
 
 

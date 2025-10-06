@@ -10,15 +10,18 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
+use App\Models\Game;
 
 class Home extends Component
 {
     public function home()
     {
-          if (!Auth::guard('customer')->check()) {
+        if (!Auth::guard('customer')->check()) {
             return redirect('/register');
         }
-        return view('livewire.home');
+        //all games
+        $games = Game::where('status', 'Active')->get();
+        return view('livewire.home', compact('games'));
     }
 
     // registration with otp verification
@@ -47,11 +50,11 @@ class Home extends Component
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'number' => $request->number,
-             'otp' => $otpCode,
+            'otp' => $otpCode,
         ]);
 
         // ye aapko naya created user object dikhayega
-      
+
 
         // Send OTP email
         Mail::raw("Your OTP is: $otpCode. It is valid for 5 minutes.", function ($message) use ($user) {
@@ -73,7 +76,7 @@ class Home extends Component
 
         if ($user && $user->otp === $request->otp) {
             // OTP is correct, activate the user
-          
+
             $user->otp = null; // Clear the OTP after successful verification
             $user->save();
 
@@ -90,23 +93,23 @@ class Home extends Component
     public function login(Request $request)
     {
         // dd($request->all());
-     
-       $user1= Registeruser::where('email', $request->email)->first();
-       if(!$user1){
-        return back()->withErrors(['emaillogin' => 'Email not registered'])->withInput();
-       }
 
-       if($user1 && !Hash::check($request->password, $user1->password)) {
-        return back()->withErrors(['password' => 'Incorrect password'])->withInput();
-       }    
+        $user1 = Registeruser::where('email', $request->email)->first();
+        if (!$user1) {
+            return back()->withErrors(['emaillogin' => 'Email not registered'])->withInput();
+        }
 
-       if($user1 && Hash::check($request->password, $user1->password)){
-        Auth::guard('customer')->login($user1);
-        return redirect('/')->with('message', 'Login successful!');
-       }
+        if ($user1 && !Hash::check($request->password, $user1->password)) {
+            return back()->withErrors(['password' => 'Incorrect password'])->withInput();
+        }
+
+        if ($user1 && Hash::check($request->password, $user1->password)) {
+            Auth::guard('customer')->login($user1);
+            return redirect('/')->with('message', 'Login successful!');
+        }
 
     }
-   public function logout()
+    public function logout()
     {
         Auth::guard('customer')->logout();
         return redirect('/register')->with('message', 'Logged out successfully!');
