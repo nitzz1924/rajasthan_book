@@ -5,13 +5,18 @@ const slider = document.querySelectorAll('.slide');
 //tab functionality
 const tabbtn = document.querySelectorAll('.tabs');
 const tabview = document.querySelectorAll('.tabviews');
+const gamesection = document.querySelectorAll('.game-section');
+const aigamesection = document.querySelectorAll('.ai-game-section');
+const gamename = document.querySelectorAll('.game-name');
+
 let count;
 let runauto;
-   let isDragging = false;
-    let startX = 0;
-    let currentX = 0;
+let isDragging = false;
+let startX = 0;
+let currentX = 0;
 const mq = window.matchMedia("(max-width: 768px)");
-
+let gametime
+let gameid
 function updateSVG(e) {
     if (e.matches) {
         track.forEach((trackElement, trackindex) => {
@@ -46,7 +51,7 @@ function updateSVG(e) {
                 }
 
                 slider[trackindex].addEventListener("touchstart", (e) => {
-                 
+
                     stopAutoScroll();
                     isDragging = true;
                     startX = e.touches[0].clientX;
@@ -54,7 +59,7 @@ function updateSVG(e) {
                 });
 
                 slider[trackindex].addEventListener("touchmove", (e) => {
-                 
+
                     if (!isDragging) return;
                     currentX = e.touches[0].clientX;
                     const diff = currentX - startX;
@@ -116,17 +121,252 @@ function updateSVG(e) {
 }
 updateSVG(mq);
 // Run on page load
-
+box.forEach((item, index) => {
+    item.addEventListener('click', () => {
+        gamesection.forEach((section, secindex) => {
+            section.classList.remove('d-none');
+        });
+        gamename.forEach((name, nameindex) => {
+            name.innerText = document.getElementById('game-name' + index).innerText;
+        });
+        gametime = item.dataset.time;
+        gameid = item.dataset.id;
+    });
+});
 
 tabs.forEach((item, index) => {
     item.addEventListener('click', () => {
-        tabs.forEach((i, index1) => { 
-            i.classList.remove('active') 
+        tabs.forEach((i, index1) => {
+            i.classList.remove('active')
             tabview[index1].classList.remove('active');
         });
         tabs[index].classList.add('active');
         tabview[index].classList.add('active');
     });
+});
+
+// number increment decrement
+let result = document.getElementById('result');
+let inc = document.getElementById('inc');
+let dec = document.getElementById('dec');
+let value = parseInt(result.value);
+
+inc.addEventListener('click', () => {
+    value++;
+    result.value = value;
+});
+
+dec.addEventListener('click', () => {
+    if (value == 0)
+        return;
+    value--;
+    result.value = value;
+
+});
+
+const resultboxs = document.querySelectorAll('.resultbox');
+const btnPredict = document.getElementById('ai-predict-btn');
+
+function isSortedWithZero(num) {
+    const digits = num.toString().split('').map(d => d === '0' ? 10 : Number(d));
+    console.log(digits)
+    for (let i = 0; i < digits.length - 1; i++) {
+        if (digits[i] > digits[i + 1]) return false;
+    }
+    return true;
+}
+
+btnPredict.addEventListener('click', () => {
+
+    console.log('id' + gameid + 'Time' + gametime);
+    if (value === '' || value < 100 || value > 999 || !isSortedWithZero(value)) {
+
+        $(document).ready(function () {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Wrong Open Panna Number',
+                confirmButtonText: 'OK'
+            });
+        });
+
+        return;
+    }
+    const pannas = generateDailyArray(value, 8);
+    console.log(pannas);
+    const set = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = val;
+    };
+    resultboxs.forEach(el => {
+        switch (el.id) {
+            case 'basicsingle': el.innerText = sumOfDigitsuser(pannas[0]) % 10; break;
+            case 'basicpair': el.innerText = sumOfDigitsuser(value) % 10 + '' + sumOfDigitsuser(pannas[0]) % 10; break;
+            case 'basicpanna': el.innerText = pannas[0]; break;
+            case 'openpanna': el.innerText = value; break;
+            case 'closepanna': el.innerText = pannas[2]; break;
+            case 'opensum': el.innerText = sumOfDigitsuser(value); break;
+            case 'closesum': el.innerText = sumOfDigitsuser(pannas[2]); break;
+            case 'opensumsingle': el.innerText = sumOfDigitsuser(value) % 10; break;
+            case 'closesumsingle': el.innerText = sumOfDigitsuser(pannas[2]) % 10; break;
+            case 'jodi':
+                const o = sumOfDigitsuser(value) % 10 || 0;
+                const c = sumOfDigitsuser(pannas[2]) % 10 || 0;
+                el.innerText = `${o}${c}`;
+                break;
+
+            // Hot numbers
+            case 'hot-number-3': el.innerText = pannas[3] % 10; break;
+            case 'hot-number-2': el.innerText = Math.floor(pannas[3] / 10) % 10; break;
+            case 'hot-number-1': el.innerText = Math.floor(pannas[3] / 100) % 10; break;
+            case 'hot-single': el.innerText = Math.floor(pannas[3] / 100); break;
+            case 'hot-pair': el.innerText = sumOfDigitsuser(value) % 10 + '' + sumOfDigitsuser(pannas[3]) % 10; break;
+            case 'hot-panna': el.innerText = pannas[3]; break;
+
+            // Cold numbers
+            case 'cold-number-3': el.innerText = pannas[4] % 10; break;
+            case 'cold-number-2': el.innerText = Math.floor(pannas[4] / 10) % 10; break;
+            case 'cold-number-1': el.innerText = Math.floor(pannas[4] / 100) % 10; break;
+            case 'cold-single': el.innerText = Math.floor(pannas[4] / 100); break;
+            case 'cold-pair': el.innerText = sumOfDigitsuser(value) % 10 + '' + sumOfDigitsuser(pannas[4]) % 10; break;
+            case 'cold-panna': el.innerText = pannas[4]; break;
+
+            // Final numbers
+            case 'finalsingle': el.innerText = sumOfDigitsuser(pannas[5]) % 10; break;
+            case 'finalpair': el.innerText = sumOfDigitsuser(value) % 10 + '' + sumOfDigitsuser(pannas[5]) % 10; break;
+            case 'finalpanna': el.innerText = pannas[5]; break;
+
+            // Predicted open panna
+            case 'predictedopenpanna':
+                el.innerText = pannas[6];
+                set('open-predicte-number-1', Math.floor(pannas[6] / 100) % 10);
+                set('open-predicte-number-2', Math.floor(pannas[6] / 10) % 10);
+                set('open-predicte-number-3', pannas[6] % 10);
+                set('open-sum-panna', sumOfDigitsuser(pannas[6]));
+                set('open-total-panna', sumOfDigitsuser(pannas[6]) % 10);
+                break;
+
+            // Predicted close panna
+            case 'predictedclosepanna':
+                el.innerText = pannas[7];
+                set('close-predicte-number-1', Math.floor(pannas[7] / 100) % 10);
+                set('close-predicte-number-2', Math.floor(pannas[7] / 10) % 10);
+                set('close-predicte-number-3', pannas[7] % 10);
+                set('close-sum-panna', sumOfDigitsuser(pannas[7]));
+                set('close-total-panna', sumOfDigitsuser(pannas[7]) % 10);
+                break;
+
+            // Final results
+            case 'final-result-1': el.innerText = pannas[6]; break;
+            case 'final-result-2': el.innerText = pannas[7]; break;
+            case 'final-sum-1': el.innerText = sumOfDigitsuser(pannas[6]) % 10; break;
+            case 'final-sum-2': el.innerText = sumOfDigitsuser(pannas[7]) % 10; break;
+        }
+    });
+    aigamesection.forEach(section => {
+        section.classList.remove('d-none');
+    })
+
+});
+function sumOfDigitsuser(num) {
+    return num.toString().split("").reduce((a, b) => a + parseInt(b), 0);
+}
 
 
+
+function generateDailyArray(input, length = 8) {
+    const num = Math.abs(parseInt(input, 10) || 0);
+    let digits = num.toString().split('').map(Number);
+
+
+    const base = digits.reduce((a, b) => a + b, 0);
+
+    const today = new Date();
+    const daySeed = today.getDate(); // use day of month as seed (1–31)
+
+    const arr = [];
+
+    for (let i = 0; i < length; i++) {
+        // formula: use input, index, and day to make numbers change daily
+        let val = ((base * (i + 3)) + (digits[i % digits.length] * 7) + daySeed * 5) % 900 + 100;
+
+        val = val.toString().split('').map(d => (d === '0' ? '10' : d)).sort((a, b) => a - b).map(d => (d === '10' ? '0' : d)).join('');
+        console.log(val)
+
+
+        arr.push(val); // duplicates allowed
+    }
+    return arr;
+}
+
+// Example usage
+
+// fetch api in laravel
+btnPredict.addEventListener('click', () => {
+    fetch('/api/game', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ gametime , gameid })
+    })
+        .then(res => res.json())
+        .then(data => console.log(data));
+})
+
+ const btn = document.getElementById('customSelectBtn');
+const menu = document.getElementById('customSelectMenu');
+const icon = btn.querySelector('i');
+const options = document.querySelectorAll('.custom-option');
+const games = document.querySelectorAll('.game-item');
+const noDataMsg = document.querySelectorAll('#noDataMsg');
+
+// Toggle dropdown
+btn.addEventListener('click', () => {
+  menu.classList.toggle('d-none');
+  icon.classList.toggle('fa-chevron-up');
+  icon.classList.toggle('fa-chevron-down');
+});
+
+// Filter logic
+options.forEach(option => {
+  option.addEventListener('click', () => {
+ 
+    const selectedText = option.textContent;
+    const filterValue = option.getAttribute('data-filter');
+
+    // Update button label
+    btn.innerHTML = `${selectedText} <i class="fa-solid fa-chevron-down float-end ms-2"></i>`;
+    menu.classList.add('d-none');
+      
+    // Filter and track visibility
+    let visibleCount = 0;
+    games.forEach(game => {
+      
+      if (filterValue === 'all' || game.getAttribute('data-type') === filterValue) {
+        game.style = 'display:flex !important';
+        visibleCount++;
+      } else {
+        game.style = 'display:none !important';
+      }
+    });
+
+    // Show “No Data Found” if nothing visible
+    if (visibleCount === 0) {
+      noDataMsg.forEach(noDataMsgs => {
+        noDataMsgs.classList.remove('d-none');
+      })
+    } else {
+      noDataMsg.forEach(noDataMsgs => {
+        noDataMsgs.classList.add('d-none');
+      })
+    }
+  });
+});
+
+// Close dropdown when clicking outside
+document.addEventListener('click', (e) => {
+  if (!btn.contains(e.target) && !menu.contains(e.target)) {
+    menu.classList.add('d-none');
+    icon.classList.remove('fa-chevron-up');
+    icon.classList.add('fa-chevron-down');
+  }
 });

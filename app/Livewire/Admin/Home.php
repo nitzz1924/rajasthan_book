@@ -3,8 +3,10 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Game;
+use App\Models\predictresult;
 use App\Models\Registeruser;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -32,12 +34,12 @@ class Home extends Component
     }
 
     public function adminLogin(Request $request)
-    { 
+    {
 
-         
+
         // Handle admin login logic here
         $user = User::where('email', $request->email)->first();
-       
+
         if (!$user) {
             return back()->withErrors(['emaillogin' => 'Email not registered'])->withInput();
         }
@@ -64,17 +66,17 @@ class Home extends Component
         }
         $users = Registeruser::all();
         return view('livewire.admin.alluser', ['users' => $users]);
-    }   
+    }
 
     public function changeUserStatus($status, $id)
     {
-       
+
         if (!Auth::guard('web')->check()) {
             return redirect('/admin/login');
         }
         $user = Registeruser::find($id);
         if ($user) {
-            $user->status = $status ;
+            $user->status = $status;
             $user->save();
             return redirect()->route('admin.users')->with('message', 'User status updated successfully.');
         }
@@ -100,7 +102,7 @@ class Home extends Component
             'game_name' => 'required|string|max:255',
             'icon' => 'required|string',
             'fileElem' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // Adjust max size as needed
-             
+            'game_time' => 'required|date_format:H:i', // if input is like "14:30"
         ]);
 
         // Handle file upload
@@ -114,10 +116,11 @@ class Home extends Component
 
         // Store game details in the database
         // Assuming you have a Game model and a corresponding games table
-       Game::create([
+        Game::create([
             'name' => $request->game_name,
             'image' => $imageName,
             'icon' => $request->icon,
+            'time' => $request->game_time,
         ]);
 
         return redirect('/admin/games')->with('success', 'Game added successfully.');
@@ -133,13 +136,13 @@ class Home extends Component
     }
     public function changeGameStatus($status, $id)
     {
-       
+
         if (!Auth::guard('web')->check()) {
             return redirect('/admin/login');
         }
         $game = Game::find($id);
         if ($game) {
-            $game->status = $status ;
+            $game->status = $status;
             $game->save();
             return redirect()->route('admin.gamelist')->with('message', 'Game status updated successfully.');
         }
@@ -147,7 +150,7 @@ class Home extends Component
     }
     public function deleteGame($id)
     {
-       
+
         if (!Auth::guard('web')->check()) {
             return redirect('/admin/login');
         }
@@ -161,7 +164,7 @@ class Home extends Component
 
     public function editGame($id)
     {
-       
+
         if (!Auth::guard('web')->check()) {
             return redirect('/admin/login');
         }
@@ -174,6 +177,7 @@ class Home extends Component
 
     public function updateGame(Request $request, $id)
     {
+        // dd($request->all());
         if (!Auth::guard('web')->check()) {
             return redirect('/admin/login');
         }
@@ -189,7 +193,7 @@ class Home extends Component
             'game_name' => 'required|string|max:255',
             'icon' => 'required|string',
             'fileElem' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Adjust max size as needed
-         
+
         ]);
 
         // Handle file upload if a new file is provided
@@ -203,8 +207,78 @@ class Home extends Component
         // Update game details
         $game->name = $request->game_name;
         $game->icon = $request->icon;
+        $game->time = $request->game_time;
         $game->save();
 
         return redirect()->route('admin.gamelist')->with('success', 'Game updated successfully.');
+    }
+
+    public function gamepredict(Request $request)
+    {
+        $opensinglenumber = $this->sumOfDigitsUser($request->pannaopen) % 10;
+        $closenunber = $this->generateDailyArray();
+        $closesinglenumber = $this->sumOfDigitsUser($closenunber) % 10;
+        $today = Carbon::today();
+
+        $records = predictresult::where('gameid', $request->id)->whereDate('created_at', $today)->first();
+
+        if ($records) {
+            $records->gameid = $request->id;
+            $records->openpanna = $request->pannaopen;
+            $records->panna = $closenunber;
+            $records->pair = $opensinglenumber . '' . $closesinglenumber;
+            $records->single = $closesinglenumber;
+            $records->save();
+            return response()->json([
+                'message' => 'Prediction Update Successfully ',
+                'data' => $records,
+            ]);
+        }
+        $data = predictresult::create([
+            'gameid' => $request->id,
+            'openpanna' => $request->pannaopen,
+            'panna' => $closenunber,
+            'pair' => $opensinglenumber . '' . $closesinglenumber,
+            'single' => $closesinglenumber,
+        ]);
+
+
+        return response()->json([
+            'message' => 'Prediction Submin Successfully ',
+
+        ]);
+
+
+    }
+    function sumOfDigitsUser($num)
+    {
+        return array_sum(str_split((string) abs((int) $num)));
+    }
+    function generateDailyArray()
+    {
+        // create a random base number (100–999)
+        $val = rand(100, 999);
+
+        // split digits and apply your sorting logic
+        $valArr = str_split((string) $val);
+
+        $mapped = array_map(fn($d) => $d === '0' ? '10' : $d, $valArr);
+        sort($mapped, SORT_NUMERIC);
+        $mapped = array_map(fn($d) => $d === '10' ? '0' : $d, $mapped);
+
+        $arr = implode('', $mapped);
+
+
+        return $arr;
+    }
+
+    public function pannadata($id)
+    {
+        $today = Carbon::today();
+        $records = predictresult::where('gameid', $id)->whereDate('created_at', $today)->first();
+        return response()->json([
+            'data' => $records,
+        ]);
+
     }
 }

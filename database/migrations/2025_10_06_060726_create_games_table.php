@@ -14,15 +14,13 @@ return new class extends Migration
         Schema::create('games', function (Blueprint $table) {
             $table->id();
             $table->string('name')->nullable();
-            $table->string('color')->nullable();
             $table->string('image')->nullable();
             $table->string('icon')->nullable();
-            $table->string('single_color')->nullable();
+             $table->string('time')->nullable();
             $table->string('status')->default('Active');
             $table->timestamps();
         });
     }
-
     /**
      * Reverse the migrations.
      */

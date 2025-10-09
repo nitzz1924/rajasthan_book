@@ -1,7 +1,21 @@
 @extends('layouts.header')
 @section('website-main-content')
     {{-- Because she competes with no one, no one can compete with her. --}}
-
+    @php
+        $liners = [
+            'green-liner',
+            'yellow-liner',
+            'blue-liner',
+            'purple-liner',
+            'pink-liner',
+            'orange-liner',
+            'red-liner',
+            'teal-liner',
+            'blue-liner',
+            'indigo-liner',
+            'light-blue-liner'
+        ];
+    @endphp
     <section class="bg-liner">
         <div class="container">
             <div class="row">
@@ -10,28 +24,13 @@
                     <p class="pb-3 fs-5">AI-powered predictions with Pattern Analysis, Hot/Cold Strategy, Final Number &
                         Tomorrow Simulation</p>
                     <div class="  px-lg-5 py-5 px-2 position-relative overflow-hidden"
-                        style="background-image: url('{{ asset('assets/img/svg/Rectangle 20.png') }}');background-size: 100% 100%">
+                        style="background-image: url('{{ asset("assets/img/svg/Rectangle 20.png") }}');background-size: 100% 100%">
                         <h1 class="h2 mb-4"><img src="{{ asset('assets/img/icon/Group.png') }}" alt=""> Select Matka
                             Game
                         </h1>
                         <div class="slide">
                             <div class="d-flex mainbox w-100">
-                                @php
-                                    $liners = [
-                                        'green-liner',
-                                        'yellow-liner',
-                                        'blue-liner',
-                                        'purple-liner',
-                                        'pink-liner',
-                                        'orange-liner',
-                                        'red-liner',
-                                        'teal-liner',
-                                        'blue-liner',
-                                        'indigo-liner',
-                                        'light-blue-liner'
-                                    ];
 
-                                @endphp
 
                                 @foreach ($games as $game)
                                     @php
@@ -39,8 +38,10 @@
                                         // Use 'green-liner' for the first 5 games, then random for the rest
 
                                     @endphp
-                                    <div class="px-2 box @if ($loop->first) active @endif">
-                                        <div class="content pb-lg-5 pb-4  {{ $linerClass }}">
+                                    <div class="px-2 box @if ($loop->first) active @endif"
+                                        data-time="{{ isset($game->time) ? \Carbon\Carbon::parse($game->time)->format('H:i') : '' }}"
+                                        data-id="{{ $game->id }}">
+                                        <div class="content  pb-lg-5 pb-4  {{ $linerClass }}">
 
                                             <div style="background-image: url('{{ asset('assets/uploads/games/' . $game->image) }}');background-size: cover;background-position: center;"
                                                 class="hero-img btn-name">
@@ -51,181 +52,17 @@
                                                     <img src="{{ asset('assets/img/svg/' . $game->icon) }}" alt=""
                                                         style="width: 30px; height: 30px;">
 
-                                                    <span class="opacity-0">
+                                                    <span class="opacity-0" id="game-name{{ $loop->index }}">
                                                         {{ $game->name }}
                                                     </span>
                                                 </button>
-                                                <button class="btn-arrow rounded-circle border-0  fs-3 text-white"><i
+                                                <button
+                                                    class="btn-arrow rounded-circle border-0 flex-shrink-0  fs-3 text-white"><i
                                                         class="fa-solid fa-arrow-right"></i></button>
                                             </div>
                                         </div>
                                     </div>
                                 @endforeach
-                                {{-- <div class="px-2 box">
-                                    <div class="content  pb-lg-5 pb-4 pink-liner">
-                                        <div style="   box-shadow: 0px 0px 8px #B334A5; background-image: url('{{ asset('assets/img/hero/Rectangle 25 (1).png') }}');background-size: cover;background-position: center;"
-                                            class="hero-img">
-                                        </div>
-                                        <div class="text-white  mt-lg-5 mt-4 d-flex align-items-center">
-                                            <button class="btn-name py-lg-3 py-2  border-0 text-white  rounded-pill"
-                                                style="background-color: #B334A5;"><svg class="me-2" width="30" height="30"
-                                                    viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M13.5 3.375L11.349 9.91462C11.2389 10.2493 11.0518 10.5535 10.8026 10.8026C10.5535 11.0518 10.2493 11.2389 9.91462 11.349L3.375 13.5L9.91462 15.651C10.2493 15.7611 10.5535 15.9482 10.8026 16.1974C11.0518 16.4465 11.2389 16.7507 11.349 17.0854L13.5 23.625L15.651 17.0854C15.7611 16.7507 15.9482 16.4465 16.1974 16.1974C16.4465 15.9482 16.7507 15.7611 17.0854 15.651L23.625 13.5L17.0854 11.349C16.7507 11.2389 16.4465 11.0518 16.1974 10.8026C15.9482 10.5535 15.7611 10.2493 15.651 9.91462L13.5 3.375Z"
-                                                        stroke="white" stroke-linecap="round" stroke-linejoin="round" />
-                                                    <path d="M5.625 3.375V7.875" stroke="white" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path d="M21.375 19.125V23.625" stroke="white" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path d="M3.375 5.625H7.875" stroke="white" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path d="M19.125 21.375H23.625" stroke="white" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                                <span class="opacity-0">
-                                                    Main Game
-                                                </span>
-                                            </button>
-                                            <button class="btn-arrow rounded-circle border-0  fs-3 text-white"
-                                                style="background-color: #B334A5;"><i
-                                                    class="fa-solid fa-arrow-right"></i></button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="px-2 box">
-                                    <div class="content  pb-lg-5 pb-4   yellow-liner ">
-                                        <div style="   box-shadow: 0px 0px 8px #CAB323; background-image: url('{{ asset('assets/img/hero/Rectangle 25 (2).png') }}');background-size: cover;background-position: center;"
-                                            class="hero-img">
-                                        </div>
-
-                                        <div class="text-white  mt-lg-5 mt-4 d-flex align-items-center">
-                                            <button class="btn-name py-lg-3 py-2  border-0 text-white  rounded-pill"
-                                                style="background-color: #CAB323;"><svg class="me-2" width="30" height="30"
-                                                    viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <g clip-path="url(#clip0_258_2980)">
-                                                        <path
-                                                            d="M9.50008 0.791687V2.37502M9.50008 16.625V18.2084M3.34091 3.34085L4.46508 4.46502M14.5351 14.535L15.6593 15.6592M0.791748 9.50002H2.37508M16.6251 9.50002H18.2084M3.34091 15.6592L4.46508 14.535M14.5351 4.46502L15.6593 3.34085M13.4584 9.50002C13.4584 11.6861 11.6862 13.4584 9.50008 13.4584C7.31395 13.4584 5.54175 11.6861 5.54175 9.50002C5.54175 7.31389 7.31395 5.54169 9.50008 5.54169C11.6862 5.54169 13.4584 7.31389 13.4584 9.50002Z"
-                                                            stroke="white" stroke-linecap="round" stroke-linejoin="round" />
-                                                    </g>
-                                                    <defs>
-                                                        <clipPath id="clip0_258_2980">
-                                                            <rect width="19" height="19" fill="white" />
-                                                        </clipPath>
-                                                    </defs>
-                                                </svg>
-                                                <span class="opacity-0">
-                                                    Milan Day
-                                                </span>
-                                            </button>
-                                            <button class="btn-arrow rounded-circle border-0  fs-3 text-white"
-                                                style="background-color: #CAB323;"><i
-                                                    class="fa-solid fa-arrow-right"></i></button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="px-2 box">
-                                    <div class="content  pb-lg-5 pb-4  light-blue-liner">
-                                        <div style="   box-shadow: 0px 0px 8px #1FF0FF; background-image: url('{{ asset('assets/img/hero/Rectangle 25 (3).png') }}');background-size: cover;background-position: center;"
-                                            class="hero-img">
-
-                                        </div>
-                                        <div class="text-white  mt-lg-5 mt-4 d-flex align-items-center">
-                                            <button class="btn-name py-lg-3 py-2  border-0 text-white  rounded-pill"
-                                                style="background-color: #1C99C8;"><svg class="me-2" width="30" height="30"
-                                                    viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M18.375 11.1912C18.2374 12.6807 17.6784 14.1001 16.7635 15.2834C15.8486 16.4668 14.6156 17.3651 13.2088 17.8732C11.802 18.3814 10.2795 18.4784 8.8196 18.1528C7.35968 17.8273 6.02266 17.0927 4.96498 16.0351C3.90731 14.9774 3.17273 13.6404 2.8472 12.1804C2.52168 10.7205 2.61866 9.19807 3.12681 7.79126C3.63496 6.38445 4.53326 5.15145 5.7166 4.23653C6.89993 3.32162 8.31936 2.76264 9.80879 2.625C8.93677 3.80473 8.51715 5.25827 8.62625 6.72124C8.73535 8.18421 9.36592 9.55943 10.4033 10.5968C11.4406 11.6341 12.8158 12.2647 14.2788 12.3738C15.7418 12.4829 17.1953 12.0633 18.375 11.1912Z"
-                                                        stroke="white" stroke-linecap="round" stroke-linejoin="round" />
-                                                </svg>
-                                                <span class="opacity-0">
-                                                    Milan Night
-                                                </span>
-                                            </button>
-                                            <button class="btn-arrow rounded-circle border-0  fs-3 text-white"
-                                                style="background-color: #1C99C8;"><i
-                                                    class="fa-solid fa-arrow-right"></i></button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="px-2 box">
-                                    <div class="content  pb-lg-5 pb-4  pink-liner">
-                                        <div style="   box-shadow: 0px 0px 8px #B334A5; background-image: url('{{ asset('assets/img/hero/Rectangle 25 (4).png') }}');background-size: cover;background-position: center;"
-                                            class="hero-img">
-                                        </div>
-
-                                        <div class="text-white  mt-lg-5 mt-4 d-flex align-items-center">
-                                            <button class="btn-name py-lg-3 py-2  border-0 text-white  rounded-pill"
-                                                style="background-color: #B334A5;"><svg class="me-2" width="30" height="30"
-                                                    viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <g clip-path="url(#clip0_258_3148)">
-                                                        <path
-                                                            d="M8.49992 0.708374V2.12504M8.49992 14.875V16.2917M2.98909 2.98921L3.99492 3.99504M13.0049 13.005L14.0108 14.0109M0.708252 8.50004H2.12492M14.8749 8.50004H16.2916M2.98909 14.0109L3.99492 13.005M13.0049 3.99504L14.0108 2.98921M12.0416 8.50004C12.0416 10.456 10.4559 12.0417 8.49992 12.0417C6.54391 12.0417 4.95825 10.456 4.95825 8.50004C4.95825 6.54403 6.54391 4.95837 8.49992 4.95837C10.4559 4.95837 12.0416 6.54403 12.0416 8.50004Z"
-                                                            stroke="white" stroke-linecap="round" stroke-linejoin="round" />
-                                                    </g>
-                                                    <defs>
-                                                        <clipPath id="clip0_258_3148">
-                                                            <rect width="17" height="17" fill="white" />
-                                                        </clipPath>
-                                                    </defs>
-                                                </svg>
-                                                <span class="opacity-0">
-                                                    Rajdhani Day
-                                                </span>
-                                            </button>
-                                            <button class="btn-arrow rounded-circle border-0  fs-3 text-white"
-                                                style="background-color: #B334A5;"><i
-                                                    class="fa-solid fa-arrow-right"></i></button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="px-2 box">
-                                    <div class="content  pb-lg-5 pb-4   yellow-liner">
-                                        <div style="  box-shadow: 0px 0px 8px #CA9720; background-image: url('{{ asset('assets/img/hero/Rectangle 25 (5).png') }}');background-size: cover;background-position: center;"
-                                            class="hero-img">
-
-                                        </div>
-                                        <div class="text-white  mt-lg-5 mt-4 d-flex align-items-center">
-                                            <button class="btn-name py-lg-3 py-2  border-0 text-white  rounded-pill"
-                                                style="background-color: #CA9720;"><svg class="me-2" width="30" height="30"
-                                                    viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M18.375 11.1912C18.2374 12.6807 17.6784 14.1001 16.7635 15.2834C15.8486 16.4668 14.6156 17.3651 13.2088 17.8732C11.802 18.3814 10.2795 18.4784 8.8196 18.1528C7.35968 17.8273 6.02266 17.0927 4.96498 16.0351C3.90731 14.9774 3.17273 13.6404 2.8472 12.1804C2.52168 10.7205 2.61866 9.19807 3.12681 7.79126C3.63496 6.38445 4.53326 5.15145 5.7166 4.23653C6.89993 3.32162 8.31936 2.76264 9.80879 2.625C8.93677 3.80473 8.51715 5.25827 8.62625 6.72124C8.73535 8.18421 9.36592 9.55943 10.4033 10.5968C11.4406 11.6341 12.8158 12.2647 14.2788 12.3738C15.7418 12.4829 17.1953 12.0633 18.375 11.1912Z"
-                                                        stroke="white" stroke-linecap="round" stroke-linejoin="round" />
-                                                </svg>
-                                                <span class="opacity-0">
-                                                    Rajdhani Night
-                                                </span>
-                                            </button>
-                                            <button class="btn-arrow rounded-circle border-0  fs-3 text-white"
-                                                style="background-color: #CA9720;"><i
-                                                    class="fa-solid fa-arrow-right"></i></button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="px-2 box">
-                                    <div class="content  pb-lg-5 pb-4  purple-liner">
-                                        <div style="   box-shadow: 0px 0px 8px #572AA4; background-image: url('{{ asset('assets/img/hero/Rectangle 25 (6).png') }}');background-size: cover;background-position: center;"
-                                            class="hero-img">
-
-                                        </div>
-                                        <div class="text-white  mt-lg-5 mt-4 d-flex align-items-center">
-                                            <button class="btn-name py-lg-3 py-2  border-0 text-white  rounded-pill"
-                                                style="background-color: #572AA4;"><svg class="me-2" width="30" height="30"
-                                                    viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M9.49992 4.74992V9.49992L12.6666 11.0833M17.4166 9.49992C17.4166 13.8722 13.8722 17.4166 9.49992 17.4166C5.12766 17.4166 1.58325 13.8722 1.58325 9.49992C1.58325 5.12766 5.12766 1.58325 9.49992 1.58325C13.8722 1.58325 17.4166 5.12766 17.4166 9.49992Z"
-                                                        stroke="white" stroke-linecap="round" stroke-linejoin="round" />
-                                                </svg>
-                                                <span class="opacity-0">
-                                                    Time Bazar
-                                                </span>
-                                            </button>
-                                            <button class="btn-arrow rounded-circle border-0  fs-3 text-white"
-                                                style="background-color: #572AA4;"><i
-                                                    class="fa-solid fa-arrow-right"></i></button>
-                                        </div>
-                                    </div>
-                                </div> --}}
                             </div>
                         </div>
                         <P class="fs-5 mt-3">AI-powered predictions with Pattern Analysis, Hot/Cold Strategy, Final
@@ -240,35 +77,30 @@
         </div>
     </section>
 
-    <section>
+    <section class="d-none game-section">
         <div class="container">
             <div class="row position-relative">
                 <div class="col-xxxl-11 mx-auto border-caruv  text-center text-white py-lg-5 pt-3 "
-                    style="background-image: url('{{ asset('assets/img/svg/Rectangle 23.png') }}');background-size: 100% 100%;">
+                    style="background-image: url('{{ asset("assets/img/svg/Rectangle 23.png") }}');background-size: 100% 100%;">
 
-                    <h1 class="display-6 fw-bold px-4 pb-3">Enter Closing Number for Kalyan</h1>
-                    <div class="d-flex flex-column flex-lg-row align-items-center justify-content-around  "
+                    <h1 class="display-6 fw-bold px-4 pb-3">Enter Open Number for <span class="game-name">Kalyan</span></h1>
+                    <div class="d-flex flex-column flex-lg-row align-items-center justify-content-around"
                         style="line-height: 0;">
                         <div class="arrow left-arrow">
-                            <i class="fa-solid fa-play"></i>
+                            <i class="fa-solid fa-play " id="dec"></i>
                         </div>
-                        <h1 class="result">72</h1>
+                        <input class="result w-100 bg-transparent border-0 text-center" id="result" value="72">
                         <div class="arrow right-arrow">
-                            <i class="fa-solid fa-play"></i>
+                            <i class="fa-solid fa-play" id="inc"></i>
                         </div>
                     </div>
                     <div class="row justify-content-between  px-lg-5 px-3 pt-lg-0 pt-4 gap-4  pb-5 ">
-                        <div class="col-lg-2">
-                            <div class="btn-wrapper1 w-100">
-                                <div class="blank"></div>
-                                <button class="btn1 w-100 py-3 fs-4 text-gradient">Predict</button>
-                            </div>
-                        </div>
+
                         <div class="col-lg-4 pb-lg-5 ">
                             <div class="btn-wrapper2 w-100">
                                 <div class="blank2"></div>
                                 <div class="blank3"></div>
-                                <button type="button" class="btn1 py-3 fs-4 text-gradient2  w-100">
+                                <button type="button" class="btn1 py-3 fs-4 text-gradient2  w-100" id="ai-predict-btn">
                                     <svg width="28" height="29" viewBox="0 0 28 29" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
                                         <path
@@ -317,11 +149,12 @@
 
     </section>
 
-    <section class="py-5 position-sticky top-0 z-1 bg-dark">
+    <section class="py-5 position-sticky d-none ai-game-section top-0 z-1 bg-dark">
         <div class="container">
             <div class="row ">
                 <div class="col-12">
-                    <h1 class="display-6 fw-bold px-4 pb-3 text-white text-center">Kalyan Predictions</h1>
+                    <h1 class="display-6 fw-bold px-4 pb-3 text-white text-center"><span class="game-name">Kalyan</span>
+                        Predictions</h1>
                 </div>
                 <div class="col-lg-12 d-flex gap-3 pt-3 overflow-auto text-white fs-4 justify-content-between">
                     <div class="tabs active rounded-pill px-5 py-3">Basic</div>
@@ -335,7 +168,7 @@
         </div>
     </section>
 
-    <section>
+    <section class="d-none ai-game-section">
         <div class="container">
             <div class="row px-lg-0 px-3 tabviews active pt-5 row-gap-5">
                 <div class="col-lg-4 pb-lg-5">
@@ -349,7 +182,7 @@
 
                                 <p class="text-skew fs-3">pair</p>
                             </div>
-                            <h1 class="display-1 fw-bold ">
+                            <h1 class="display-1 fw-bold resultbox" id="basicpair">
                                 72
                             </h1>
                             <p class="fs-4">Pair Result</p>
@@ -368,7 +201,7 @@
 
                                 <p class="text-skew text-black fs-3">Single</p>
                             </div>
-                            <h1 class="display-1 fw-bold ">
+                            <h1 class="display-1 fw-bold resultbox" id="basicsingle">
                                 2
                             </h1>
                             <p class="fs-4">Single Result</p>
@@ -378,7 +211,7 @@
                 </div>
                 <div class="col-lg-4 pb-lg-5">
                     <div class="card-box3 rounded-5  overflow-hidden  d-flex flex-column min-h"
-                        style="background-color: #FF0040;border: 2px solid #FF0040; box-shadow: 0 4px 4px #FFF0040;">
+                        style="background-color: #FF0040;border: 2px solid #FF0040; box-shadow: 0 4px 4px #FF0040;">
 
                         <div class="card-content position-relative rounded-4 py-5  text-center text-white h-75 d-flex flex-column align-items-center justify-content-center mt-auto w-100"
                             style="background-color: rgb(var(--bs-dark-rgb))">
@@ -387,7 +220,7 @@
 
                                 <p class="text-skew fs-3">Panna</p>
                             </div>
-                            <h1 class="display-1 fw-bold ">
+                            <h1 class="display-1 fw-bold resultbox" id="basicpanna">
                                 729
                             </h1>
                             <p class="fs-4">Panna Result</p>
@@ -408,10 +241,11 @@
 
                                 <p class="text-skew fs-3">Open Panna</p>
                             </div>
-                            <h1 class="display-1 fw-bold ">
+                            <h1 class="display-1 fw-bold resultbox" id="openpanna">
                                 304
                             </h1>
-                            <p class="fs-4">Sum: 7 - Final: 7</p>
+                            <p class="fs-4">Sum: <span class="resultbox" id="opensum">13</span> - Final: <span
+                                    class="resultbox" id="opensumsingle">7</span></p>
                         </div>
                     </div>
 
@@ -427,7 +261,7 @@
 
                                 <p class="text-skew fs-3">Jodi</p>
                             </div>
-                            <h1 class="display-1 fw-bold ">
+                            <h1 class="display-1 fw-bold resultbox" id="jodi">
                                 77
                             </h1>
                             <p class="fs-4">Open-Close Combination</p>
@@ -446,10 +280,11 @@
 
                                 <p class="text-skew fs-3">Close Panna</p>
                             </div>
-                            <h1 class="display-1 fw-bold ">
+                            <h1 class="display-1 fw-bold resultbox" id="closepanna">
                                 634
                             </h1>
-                            <p class="fs-4">Sum: 13 - Final:3</p>
+                            <p class="fs-4">Sum: <span class="resultbox" id="closesum">13</span> - Final: <span
+                                    class="resultbox" id="closesumsingle">3</span></p>
                         </div>
                     </div>
 
@@ -483,12 +318,35 @@
                             <div class="card-header1 position-absolute top-0 w-50 pe-5 py-1  result-text"
                                 style="background-color: #7E15FF;">
 
-                                <p class="text-skew fs-6">Cold Numbers: [2, 7, 0]</p>
+                                <p class="text-skew fs-6">Hot Numbers: [<span class="resultbox" id="hot-number-1">2</span>,
+                                    <span class="resultbox" id="hot-number-2">7</span>, <span class="resultbox"
+                                        id="hot-number-3">0</span>]
+                                </p>
                             </div>
-                            <h1 class="display-1 fw-bold ">
-                                304
-                            </h1>
-                            <p class="fs-4">Sum: 7 - Final: 7</p>
+                            <div class="d-flex justify-content-evenly w-100">
+                                <div>
+                                    <p class="fs-4">Pair</p>
+                                    <h1 class="display-1 fw-bold resultbox" id="hot-pair">
+                                        27
+                                    </h1>
+
+                                </div>
+                                <div>
+                                    <p class="fs-4">Single</p>
+                                    <h1 class="display-1 fw-bold resultbox" id="hot-single">
+                                        2
+                                    </h1>
+
+                                </div>
+                                <div>
+                                    <p class="fs-4">Panna</p>
+                                    <h1 class="display-1 fw-bold resultbox" id="hot-panna">
+                                        270
+                                    </h1>
+
+                                </div>
+                            </div>
+
                         </div>
                     </div>
 
@@ -502,12 +360,34 @@
                             <div class="card-header1 position-absolute top-0 w-50 pe-5 py-1  result-text"
                                 style="background-color: #FF9500;">
 
-                                <p class="text-skew fs-6">Cold Numbers: [6, 8, 9]</p>
+                                <p class="text-skew fs-6">Cold Numbers: [<span class="resultbox"
+                                        id="cold-number-1">6</span>, <span class="resultbox" id="cold-number-2">8</span>,
+                                    <span class="resultbox" id="cold-number-3">9</span>]
+                                </p>
                             </div>
-                            <h1 class="display-1 fw-bold ">
-                                304
-                            </h1>
-                            <p class="fs-4">Sum: 7 - Final: 7</p>
+                            <div class="d-flex justify-content-evenly w-100">
+                                <div>
+                                    <p class="fs-4">Pair</p>
+                                    <h1 class="display-1 fw-bold resultbox" id="cold-pair">
+                                        68
+                                    </h1>
+
+                                </div>
+                                <div>
+                                    <p class="fs-4">Single</p>
+                                    <h1 class="display-1 fw-bold resultbox" id="cold-single">
+                                        6
+                                    </h1>
+
+                                </div>
+                                <div>
+                                    <p class="fs-4">Panna</p>
+                                    <h1 class="display-1 fw-bold resultbox" id="cold-panna">
+                                        689
+                                    </h1>
+
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -520,9 +400,6 @@
                                     d="M2 10.1923H6.46255C6.85553 10.1923 7.21209 9.96213 7.37387 9.60399L10.4766 2.73561C10.8456 1.91875 12.0201 1.96249 12.3273 2.80453L17.2812 16.3819C17.5785 17.1966 18.701 17.2725 19.1053 16.5053L22.1511 10.7261C22.3241 10.3978 22.6647 10.1923 23.0358 10.1923H29"
                                     stroke="#FF156C" stroke-width="3" stroke-linecap="round" />
                             </svg>
-
-
-
                             Strategy: Hot Numbers Strategy
                         </h2>
                     </div>
@@ -543,7 +420,7 @@
 
                                 <p class="text-skew fs-3">Final Pair</p>
                             </div>
-                            <h1 class="display-1 fw-bold ">
+                            <h1 class="display-1 fw-bold resultbox" id="finalpair">
                                 70
                             </h1>
                             <p class="fs-4">Multi-Method Calculation</p>
@@ -562,7 +439,7 @@
 
                                 <p class="text-skew text-black fs-3">Final Single</p>
                             </div>
-                            <h1 class="display-1 fw-bold ">
+                            <h1 class="display-1 fw-bold resultbox" id="finalsingle">
                                 0
                             </h1>
                             <p class="fs-4">Primary Final Digit</p>
@@ -581,7 +458,7 @@
 
                                 <p class="text-skew fs-3">Final Panna</p>
                             </div>
-                            <h1 class="display-1 fw-bold ">
+                            <h1 class="display-1 fw-bold resultbox" id="finalpanna">
                                 720
                             </h1>
                             <p class="fs-4">Final Number Strategy</p>
@@ -623,11 +500,14 @@
 
                                 <p class="text-skew fs-3">Predicted Open Panna</p>
                             </div>
-                            <h1 class="display-1 fw-bold ">
+                            <h1 class="display-1 fw-bold resultbox" id="predictedopenpanna">
                                 502
                             </h1>
-                            <p class="fs-4 mb-0">Digits: 5 (odd), 0 (even), 2 (even)</p>
-                            <p class="fs-4">Sum: 7 - Open Total: 7</p>
+                            <p class="fs-4 mb-0">Digits: <span class="  resultbox" id="open-predicte-number-1">5</span>
+                                (odd), <span class=" resultbox" id="open-predicte-number-2">0</span> (even), <span
+                                    class="   resultbox" id="open-predicte-number-3">2</span> (even)</p>
+                            <p class="fs-4">Sum: <span class="resultbox" id="open-sum-panna">7</span> - Open Total: <span
+                                    class="resultbox" id="open-total-panna">7</span></p>
                         </div>
                     </div>
 
@@ -642,11 +522,14 @@
 
                                 <p class="text-skew fs-3">Predicted Close Panna</p>
                             </div>
-                            <h1 class="display-1 fw-bold ">
+                            <h1 class="display-1 fw-bold resultbox" id="predictedclosepanna">
                                 476
                             </h1>
-                            <p class="fs-4 mb-0">Digits: 4 (odd), 7 (even), 6 (even)</p>
-                            <p class="fs-4">Sum: 17 - Close Total: 7</p>
+                            <p class="fs-4 mb-0">Digits: <span class="resultbox" id="close-predicte-number-1">4</span>
+                                (odd), <span class="resultbox" id="close-predicte-number-2">7</span> (even), <span
+                                    class="resultbox" id="close-predicte-number-3">6</span> (even)</p>
+                            <p class="fs-4">Sum: <span class="resultbox" id="close-sum-panna">17</span> - Close Total: <span
+                                    class="resultbox" id="close-total-panna">7</span></p>
                         </div>
                     </div>
 
@@ -665,8 +548,14 @@
                             Final Simulation Result
                         </h2>
                     </div>
-                    <div class="text-white col-10 mx-auto py-3 rounded-4 d-flex border align-items-center justify-content-center mb-4">
-                        <h1 class="display-5 fw-bold ">502-7 - 476-7</h1>
+                    <div
+                        class="text-white col-10 mx-auto py-3 rounded-4 d-flex border align-items-center justify-content-center mb-4">
+                        <h1 class="display-5 fw-bold ">
+                            <span class="resultbox" id="final-result-1">502</span>-<span class="resultbox"
+                                id="final-sum-1">7</span> -
+                            <span class="resultbox" id="final-result-2">476</span>-<span class="resultbox"
+                                id="final-sum-2">7</span>
+                        </h1>
                     </div>
                     <div> <span class="text-white rounded-pill py-2 px-4" style="background-color: #2C0614">Confidence:
                             75%</span>
@@ -688,9 +577,23 @@
                     <div class="d-flex flex-column  flex-lg-row  justify-content-lg-between align-items-center text-white">
                         <h1 class="display-5 py-lg-4 py-3 mb-0 fw-medium">Prediction History</h1>
                         <div class=" d-flex">
-                            <button class="h-100 px-lg-3 py-lg-3 py-1 px-2  fs-5 allgame border rounded-3">
-                                All Games <i class="fa-solid fa-chevron-up ms-lg-4"></i>
-                            </button>
+                            <div class="position-relative d-inline-block">
+                                <!-- Trigger Button -->
+                                <button id="customSelectBtn"
+                                    class="h-100 px-lg-3 py-lg-3 py-1 px-2 fs-5 allgame border rounded-3  w-100 text-start">
+                                    All Games <i class="fa-solid fa-chevron-down float-end ms-2"></i>
+                                </button>
+
+                                <!-- Dropdown Menu -->
+                                <ul id="customSelectMenu"
+                                    class="position-absolute bg-dark border rounded-3 mt-1 ps-4 shadow-sm d-none"
+                                    style="z-index: 1000; width: max-content;">
+                                    @foreach ($games as $game)
+                                        <li class="px-2 py-2 custom-option"  data-filter="{{ $game->name }}">{{ $game->name }}</li>
+                                    @endforeach
+
+                                </ul>
+                            </div>
                             <button class="h-100 py-lg-3 py-1 px-2 ms-3 ms-lg-4 fs-5 clearfix border rounded-3">
                                 Clear <i class="fa-regular fa-trash-can ms-lg-4"></i>
                             </button>
@@ -698,98 +601,79 @@
 
                     </div>
 
-                    <div class="text-white d-lg-flex d-none justify-content-between bg-dark mt-lg-3 my-3 fs-5 px-4 rounded-lg-pill shadow py-4"
-                        style="background-color: #080316;">
-                        <div class="d-lg-flex gap-3 ">
-                            <svg class="me-2" width="30" height="30" viewBox="0 0 24 25" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path d="M5 20.5H19M2 4.5L5 16.5H19L22 4.5L16 11.5L12 4.5L8 11.5L2 4.5Z" stroke="white"
-                                    stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                            <button class="px-4 rounded-pill border-0 text-white"
-                                style="background-color: #EAB308;">72</button>
-                            <span>Kalyan</span>
-                            <span>Pair: 72</span>
-                            <span>Single: 2</span>
-                            <span>Panna: 729</span>
+                    @foreach ($predictdata as $predict)
+                        <div class="text-white d-lg-flex d-none justify-content-between bg-dark mt-lg-3 my-3 fs-5 px-4 rounded-lg-pill shadow py-4 game-item"
+                            style="background-color: #080316;" data-type="{{ $predict->gameid }}">
+                            <div class="d-lg-flex gap-3 ">
+                                <svg class="me-2" width="30" height="30" viewBox="0 0 24 25" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 20.5H19M2 4.5L5 16.5H19L22 4.5L16 11.5L12 4.5L8 11.5L2 4.5Z" stroke="white"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <button class="px-4 rounded-pill border-0 text-white"
+                                    style="background-color: #EAB308;">{{ $predict->pair }}</button>
+                                <span>{{ $predict->gameid }}</span>
+                                <span>Pair: {{ $predict->pair }}</span>
+                                <span>Single: {{ $predict->single }}</span>
+                                <span>Panna: {{  $predict->panna  }}</span>
+                            </div>
+                            <span>
+                                <svg class="me-2" width="30" height="30" viewBox="0 0 19 19" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M9.49992 4.74992V9.49992L12.6666 11.0833M17.4166 9.49992C17.4166 13.8722 13.8722 17.4166 9.49992 17.4166C5.12766 17.4166 1.58325 13.8722 1.58325 9.49992C1.58325 5.12766 5.12766 1.58325 9.49992 1.58325C13.8722 1.58325 17.4166 5.12766 17.4166 9.49992Z"
+                                        stroke="white" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                {{ $predict->created_at->format('d/m/Y, H:i:s') }}
+                            </span>
                         </div>
-                        <span>
-                            <svg class="me-2" width="30" height="30" viewBox="0 0 19 19" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M9.49992 4.74992V9.49992L12.6666 11.0833M17.4166 9.49992C17.4166 13.8722 13.8722 17.4166 9.49992 17.4166C5.12766 17.4166 1.58325 13.8722 1.58325 9.49992C1.58325 5.12766 5.12766 1.58325 9.49992 1.58325C13.8722 1.58325 17.4166 5.12766 17.4166 9.49992Z"
-                                    stroke="white" stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                            21/06/2025, 13:23:16
-                        </span>
+                    @endforeach
+                    <div id="noDataMsg"
+                        class="text-white  d-none justify-content-between bg-dark mt-lg-3 my-3 fs-5 px-4 rounded-lg-pill shadow py-4 "
+                        style="background-color: #080316;" >
+                        No games Prediction found
                     </div>
-
                     <div class="slide">
                         <div class="mainbox  d-flex d-lg-none ">
-                            <div class="col-12 px-2">
-                                <div class="text-white  flex-shrink-0 d-lg-none d-flex justify-content-between bg-dark mt-lg-3 my-3 fs-lg-5 small rounded-lg-pill shadow p-lg-4 p-3"
-                                    style="background-color: #080316;">
-                                    <div class="d-lg-flex gap-3 ">
-                                        <div class="d-flex  align-items-center justify-content-between">
-                                            <div>
-                                                <svg class="me-lg-2 me-1" width="30" height="30" viewBox="0 0 24 25"
-                                                    fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M5 20.5H19M2 4.5L5 16.5H19L22 4.5L16 11.5L12 4.5L8 11.5L2 4.5Z"
-                                                        stroke="white" stroke-linecap="round" stroke-linejoin="round" />
-                                                </svg>
-                                                <span>Kalyan</span>
+                            @foreach ($predictdata as $predict)
+                                <div class="col-12 px-2 game-item" data-type="{{ $predict->gameid }}">
+                                    <div class="text-white  flex-shrink-0 d-lg-none d-flex justify-content-between bg-dark mt-lg-3 my-3 fs-lg-5 small rounded-lg-pill shadow p-lg-4 p-3"
+                                        style="background-color: #080316;">
+                                        <div class="d-lg-flex gap-3 ">
+                                            <div class="d-flex  align-items-center justify-content-between">
+                                                <div>
+                                                    <svg class="me-lg-2 me-1" width="30" height="30" viewBox="0 0 24 25"
+                                                        fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M5 20.5H19M2 4.5L5 16.5H19L22 4.5L16 11.5L12 4.5L8 11.5L2 4.5Z"
+                                                            stroke="white" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                    <span>Kalyan</span>
+                                                </div>
+                                                <span class="d-lg-none text-end">
+                                                    <svg class="me-1" width="20" height="20" viewBox="0 0 19 19" fill="none"
+                                                        xmlns="http://www.w3.org/2000/svg">
+                                                        <path
+                                                            d="M9.49992 4.74992V9.49992L12.6666 11.0833M17.4166 9.49992C17.4166 13.8722 13.8722 17.4166 9.49992 17.4166C5.12766 17.4166 1.58325 13.8722 1.58325 9.49992C1.58325 5.12766 5.12766 1.58325 9.49992 1.58325C13.8722 1.58325 17.4166 5.12766 17.4166 9.49992Z"
+                                                            stroke="white" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                    {{ $predict->created_at->format('d/m/Y, H:i:s') }}</span>
                                             </div>
-                                            <span class="d-lg-none text-end">
-                                                <svg class="me-1" width="20" height="20" viewBox="0 0 19 19" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M9.49992 4.74992V9.49992L12.6666 11.0833M17.4166 9.49992C17.4166 13.8722 13.8722 17.4166 9.49992 17.4166C5.12766 17.4166 1.58325 13.8722 1.58325 9.49992C1.58325 5.12766 5.12766 1.58325 9.49992 1.58325C13.8722 1.58325 17.4166 5.12766 17.4166 9.49992Z"
-                                                        stroke="white" stroke-linecap="round" stroke-linejoin="round" />
-                                                </svg>
-                                                21/06/2025, 13:23:16</span>
-                                        </div>
-                                        <div class="d-flex gap-3 mt-2 mt-lg-0 align-items-center justify-content-between">
-                                            <button class=" d-lg-none  px-lg-4 px-3 rounded-pill border-0 text-white"
-                                                style="background-color: #EAB308;">72</button>
-                                            <span>Pair: 72</span>
-                                            <span>Single: 2</span>
-                                            <span>Panna: 729</span>
+                                            <div class="d-flex gap-3 mt-2 mt-lg-0 align-items-center justify-content-between">
+                                                <button class="px-4 rounded-pill border-0 text-white"
+                                                    style="background-color: #EAB308;">{{ $predict->pair }}</button>
+                                                <span>{{ $predict->gameid }}</span>
+                                                <span>Pair: {{ $predict->pair }}</span>
+                                                <span>Single: {{ $predict->single }}</span>
+                                                <span>Panna: {{  $predict->panna  }}</span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-12 px-2">
-                                <div class="text-white  flex-shrink-0 d-lg-none d-flex justify-content-between bg-dark mt-lg-3 my-3 fs-lg-5 small rounded-lg-pill shadow p-lg-4 p-3"
-                                    style="background-color: #080316;">
-                                    <div class="d-lg-flex gap-3 ">
-                                        <div class="d-flex  align-items-center justify-content-between">
-                                            <div>
-                                                <svg class="me-lg-2 me-1" width="30" height="30" viewBox="0 0 24 25"
-                                                    fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M5 20.5H19M2 4.5L5 16.5H19L22 4.5L16 11.5L12 4.5L8 11.5L2 4.5Z"
-                                                        stroke="white" stroke-linecap="round" stroke-linejoin="round" />
-                                                </svg>
-                                                <span>Kalyan</span>
-                                            </div>
-                                            <span class="d-lg-none text-end">
-                                                <svg class="me-1" width="20" height="20" viewBox="0 0 19 19" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M9.49992 4.74992V9.49992L12.6666 11.0833M17.4166 9.49992C17.4166 13.8722 13.8722 17.4166 9.49992 17.4166C5.12766 17.4166 1.58325 13.8722 1.58325 9.49992C1.58325 5.12766 5.12766 1.58325 9.49992 1.58325C13.8722 1.58325 17.4166 5.12766 17.4166 9.49992Z"
-                                                        stroke="white" stroke-linecap="round" stroke-linejoin="round" />
-                                                </svg>
-                                                21/06/2025, 13:23:16</span>
-                                        </div>
-                                        <div class="d-flex gap-3 mt-2 mt-lg-0 align-items-center justify-content-between">
-                                            <button class=" d-lg-none  px-lg-4 px-3 rounded-pill border-0 text-white"
-                                                style="background-color: #EAB308;">72</button>
-                                            <span>Pair: 72</span>
-                                            <span>Single: 2</span>
-                                            <span>Panna: 729</span>
-                                        </div>
-                                    </div>
-
-                                </div>
+                            @endforeach
+                            <div id="noDataMsg"
+                                class="text-white  d-none justify-content-between bg-dark mt-lg-3 my-3 fs-5 px-4 rounded-lg-pill shadow py-4  "
+                                style="background-color: #080316;" data-type="matka">
+                                No games Prediction found
                             </div>
                         </div>
                     </div>

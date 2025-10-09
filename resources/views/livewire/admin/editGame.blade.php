@@ -111,7 +111,7 @@
             <div class="card-body">
                 <form novalidate="" class="row" action="{{ route('admin.games.edit.post', $game->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    <div class="mb-3 form-group col-md-3">
+                    <div class="mb-3 form-group col-md-4">
                         <label class="form-label">Game Name
                             <span class="text-danger">*</span>
                         </label>
@@ -122,7 +122,7 @@
                         </div>
 
                     </div>
-                    <div class="mb-3 form-group col-md-3">
+                    <div class="mb-3 form-group col-md-4">
                         <label class="form-label">Game Icon
                             <span class="text-danger">*</span>
                         </label>
@@ -210,7 +210,17 @@
                             <div class="help-block"></div>
                         </div>
                     </div>
-                  
+                   <div class="mb-3 form-group col-md-4">
+                        <label class="form-label">Game Closing Time
+                            <span class="text-danger">*</span>
+                        </label>
+                        <div class="controls">
+                            <input type="time" id="timepicker" placeholder="Enter Game Name" name="game_time" class="form-control" value="{{ isset($game->time) ? \Carbon\Carbon::parse($game->time)->format('H:i') : '' }}"
+                                required="" data-validation-required-message="Game closing Time is required">
+                            <div class="help-block"></div>
+                        </div>
+
+                    </div>
                     <div class="mb-3 form-group col-md-12">
                           <label class="form-label">Upload Custom Game Icon
                                 <span class="text-danger">*</span>

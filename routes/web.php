@@ -44,3 +44,5 @@ Route::get('admin/games/status/{status}/{id}', [AdminHome::class, 'changeGameSta
 Route::delete('admin/games/delete/{id}', [AdminHome::class, 'deleteGame'])->name('admin.games.delete');
 Route::get('admin/games/edit/{id}', [AdminHome::class, 'editGame'])->name('admin.games.edit');
 Route::post('admin/games/edit/{id}', [AdminHome::class, 'updateGame'])->name('admin.games.edit.post');
+Route::post('admin/gamepredict', [AdminHome::class, 'gamepredict'])->name('gamepredict');
+Route::get('admin/dateget/{id}',[AdminHome::class , 'pannadata'])->name('pannadate');

@@ -34,7 +34,7 @@
             <div class="card-body">
 
                 <div class="table-responsive">
-                    <table id="file_export" class="table table-striped table-bordered text-nowrap align-middle">
+                    <table id="file_export" class="table table-bordered text-nowrap align-middle">
                         <thead>
                             <!-- start row -->
                             <tr>
@@ -42,8 +42,9 @@
                                 <th>Name</th>
                                 <th>Image</th>
                                 <th>Icon</th>
-                 
+                                <th>Time</th>
                                 <th>Status</th>
+                                <th>Open Panne Number</th>
                                 <th>Action</th>
                             </tr>
                             <!-- end row -->
@@ -67,12 +68,22 @@
                                     <td><img src="{{ asset('assets/uploads/games/' . $game->image) }}" alt=""
                                             style="width: 50px; height: 50px;"></td>
                                     <td><img src="{{ asset('assets/img/svg/' . $game->icon) }}" alt="" class="bg-dark"></td>
-                               
+                                    <td>{{ $game->time }}</td>
                                     <td>
                                         <button
                                             class="btn btn-sm btn-{{ $game->status == 'Active' ? 'success' : 'danger' }}"
                                             data-id="{{ $game->id }}"
                                             data-status="{{ $game->status }}">{{ $game->status }}</button>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-3">
+                                            <input type="number" placeholder="opne number"
+                                                class=" form-control w-50 openpanna"><button
+                                                class="btn btn btn-primary open-panna-btn" data-panaid="{{ $game->id }}"> <i
+                                                    class="ti ti-edit"></i></button>
+                                            <button class="btn btn btn-info panna-view" data-panaid="{{ $game->id }}"> <i
+                                                    class="ti ti-eye"></i></button>
+                                        </div>
                                     </td>
                                     <td>
                                         <a href="{{ route('admin.games.edit', $game->id) }}" class="btn btn btn-primary"><i
@@ -87,7 +98,6 @@
                                                 <i class="ti ti-trash"></i>
                                             </button>
                                         </form>
-
                                     </td>
                                 </tr>
                                 <!-- end row -->
@@ -96,6 +106,41 @@
                         </tbody>
                     </table>
                 </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Vertically centered modal -->
+    <div class="modal fade" id="vertical-center-modal" tabindex="-1" aria-labelledby="vertical-center-modal"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header d-flex align-items-center ">
+                    <h4 class="modal-title" id="myLargeModalLabel">
+                        Today Panna prediction result
+                    </h4>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="card-body d-flex text-center justify-content-around " id="pannadata">
+                    <div class="open-panna">
+                        <h3>open panna</h3>
+                        <p></p>
+                    </div>
+                    <div class="pair">
+                        <h3>Pair</h3>
+                        <p></p>
+                    </div>
+                    <div class="close">
+                        <h3>Close panna</h3>
+                        <p></p>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
@@ -157,6 +202,101 @@
                 });
             });
         });
+
+        const open_panna_btns = document.querySelectorAll('.open-panna-btn');
+
+        const pannaview = document.querySelectorAll('.panna-view');
+        const openpannas = document.querySelectorAll('.openpanna');
+        function isSortedWithZero(num) {
+            const digits = num.toString().split('').map(d => d === '0' ? 10 : Number(d));
+            console.log(digits)
+            for (let i = 0; i < digits.length - 1; i++) {
+                if (digits[i] > digits[i + 1]) return false;
+            }
+            return true;
+        }
+        open_panna_btns.forEach((element, index) => {
+            element.addEventListener('click', () => {
+                if (openpannas[index].value === '' || openpannas[index].value < 100 || openpannas[index].value > 999 || !isSortedWithZero(openpannas[index].value)) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: ' Please Enter vailed Open Panna Number',
+                        confirmButtonText: 'OK' 
+                    });
+                    return;
+                }
+                $.ajax({
+                    url: '/admin/gamepredict',
+                    method: 'Post',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}' // Laravel protection
+                    },
+                    data: {
+
+                        pannaopen: openpannas[index].value,
+                        id: element.getAttribute('data-panaid'),
+                    },
+                    success: (response) => {
+                        console.log(response.success);
+                        if (response) {
+
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Success',
+                                text: response.message,
+                                confirmButtonText: 'OK'
+                            });
+
+                        } else {
+                            alert('Failed to update status.');
+                        }
+                    },
+                    error: () => {
+                        alert('An error occurred. Please try again.');
+                    }
+                });
+            })
+        })
+
+        pannaview.forEach(element => {
+            const gameId = element.getAttribute('data-panaid');
+            const pannadata = document.querySelectorAll('#pannadata p');
+
+            element.addEventListener('click', () => {
+                // AJAX request to update status    
+                $.ajax({
+                    url: '/admin/dateget/' + gameId,
+                    method: 'GET',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+
+                    },
+                    success: (response) => {
+                        console.log(response.success);
+                        if (response.data) {
+                            data = response.data;
+                            pannadata[0].innerHTML = data.openpanna;
+                            pannadata[1].innerHTML = data.pair;
+                            pannadata[2].innerHTML = data.panna;
+                            const myModal = new bootstrap.Modal(document.getElementById('vertical-center-modal'));
+                            myModal.show(); // 👈 open the modal
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'Today record not present',
+                                confirmButtonText: 'OK'
+                            });
+                        }
+                    },
+                    error: () => {
+                        alert('An error occurred. Please try again.');
+                    }
+                });
+            })
+        })
+
     </script>
 
     @if (session()->has('success'))

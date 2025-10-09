@@ -41,8 +41,9 @@ return [
             'provider' => 'users',
         ],
         'customer' => [
-            'driver' => 'session',
+            'driver' => 'session',   // Use token driver for API
             'provider' => 'users_registers',
+           
         ],
     ],
 

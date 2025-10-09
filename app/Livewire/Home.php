@@ -9,8 +9,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Livewire\Component;
 use App\Models\Game;
+use App\Models\predictresult;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
 
 class Home extends Component
 {
@@ -20,8 +24,15 @@ class Home extends Component
             return redirect('/register');
         }
         //all games
+       
         $games = Game::where('status', 'Active')->get();
-        return view('livewire.home', compact('games'));
+        $predictdata = predictresult::get();
+        foreach($predictdata as $predict){
+            $predict->gameid =  Game::where('id', $predict->gameid)->value('name');
+            $predict->icon =  Game::where('id', $predict->gameid)->value('icon');
+        }
+        
+        return view('livewire.home', compact('games','predictdata'));
     }
 
     // registration with otp verification
@@ -31,6 +42,7 @@ class Home extends Component
         if (Auth::guard('customer')->check()) {
             return redirect('/');
         }
+
         return view('auth.web-auth.register');
     }
     public function register(Request $request)
@@ -103,6 +115,8 @@ class Home extends Component
             return back()->withErrors(['password' => 'Incorrect password'])->withInput();
         }
 
+
+
         if ($user1 && Hash::check($request->password, $user1->password)) {
             Auth::guard('customer')->login($user1);
             return redirect('/')->with('message', 'Login successful!');
@@ -113,5 +127,42 @@ class Home extends Component
     {
         Auth::guard('customer')->logout();
         return redirect('/register')->with('message', 'Logged out successfully!');
+    }
+
+
+    public function apidata(Request $request)
+    {
+        $today = Carbon::today();
+        $panna = $request->input('panna');    // "550"
+        $pair = $request->input('pair');     // 10
+        $single = $request->input('single');  // 0
+        $gameid = $request->input('gameid');  // 4
+        $records = predictresult::where('gameid', $request->input('gameid'))->whereDate('created_at', $today)->first();
+
+        if ($records) {
+            $records->panna = $panna ;
+            $records->pair =   $pair ;
+            $records->single = $single;
+            $records->save();
+            return response()->json([
+                'message' => 'Prediction Update Successfully ',
+                'data' => $records,
+            ]);
+        }
+        $result = predictresult::create([
+
+            'gameid' => $panna,
+            'panna' => $pair,
+            'pair' => $single,
+            'single' => $gameid,
+        ]);
+
+        // ✅ Log the inserted data
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Predict Result inserted successfully',
+            'data' => $result
+        ], 201);
     }
 }

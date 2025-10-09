@@ -488,6 +488,12 @@ svg.box-stroke {
     border-radius: 50rem;
 }
 
+
+.result:focus{
+    outline: none;
+
+}
+
 @media (min-width : 1600px) {
     .container {
         max-width: 1560px !important;
