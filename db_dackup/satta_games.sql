@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 09, 2025 at 11:20 AM
+-- Generation Time: Oct 24, 2025 at 03:34 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -150,7 +150,42 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (21, '2025_10_03_104303_create_otps_table', 2),
 (22, '2025_10_06_060726_create_games_table', 2),
 (23, '2025_10_08_070157_create_predictresults_table', 3),
-(24, '2025_10_08_185257_add_api_token_to_registerusers_table', 4);
+(24, '2025_10_08_185257_add_api_token_to_registerusers_table', 4),
+(25, '2025_10_23_153744_create_number_table', 5);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `numbers`
+--
+
+CREATE TABLE `numbers` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `number` varchar(255) DEFAULT NULL,
+  `one_digit` varchar(255) DEFAULT NULL,
+  `two_digit` varchar(255) DEFAULT NULL,
+  `three_digit_count` varchar(255) DEFAULT NULL,
+  `three_digit_total` varchar(255) DEFAULT NULL,
+  `status` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `numbers`
+--
+
+INSERT INTO `numbers` (`id`, `number`, `one_digit`, `two_digit`, `three_digit_count`, `three_digit_total`, `status`, `created_at`, `updated_at`) VALUES
+(1, '0', '2,3,5,9 ', '00', '000', '118,127,136,145,190,226,235,244,280,334,370,460,550,299,389,479,488,569,578,668,677', 'Active', '2025-10-23 10:12:11', '2025-10-23 10:12:11'),
+(2, '1', '4,5,7,9', '01,02,03,04,05,06,07,08,09,10,11', '118,127,136,145,190,226,235,244,280,334,370,460,550,100,777,199,289,379,388,469,478,559,568,577,667', '100,119,128,137,146,155,227,236,245,290,335,344,380,470,560,399,489,579,588,669,678', 'Active', '2025-10-23 10:12:11', '2025-10-23 10:12:11'),
+(3, '2', '0,2,6,8', '02,11,20,29,38,47,56,65,74,83,92', '299,389,479,488,569,578,668,677,119,128,137,146,155,227,236,245,290,335,344,380,470,560,110,200,444', '110,200,129,138,147,156,228,237,246,255,336,345,390,480,570,660,499,589,679,688,778', 'Active', '2025-10-23 10:12:11', '2025-10-23 10:12:11'),
+(4, '3', '0,1,8,9', '03,12,21,30,39,48,57,66,75,84,93', '399,489,579,588,669,678,129,138,147,156,228,237,246,255,336,345,390,480,570,660,120,300,111', '777,444,120,300,111,139,148,157,166,229,238,247,256,337,346,355,445,490,580,670,599,689,779,788', 'Active', '2025-10-23 10:12:11', '2025-10-23 10:12:11'),
+(5, '4', '1,3,6,7', '04,13,22,31,40,49,58,67,76,85,94', '499,589,679,688,778,139,148,157,166,229,238,247,256,337,346,355,445,490,580,670,112,130,220,400,888', '112,130,220,400,149,158,167,239,248,257,266,338,347,356,446,455,590,680,770,699,789', 'Active', '2025-10-23 10:12:11', '2025-10-23 10:12:11'),
+(6, '5', '2,4,6,7', '06,15,24,33,42,51,60,69,78,87,96', '599,689,779,788,149,158,167,239,248,257,266,338,347,356,446,455,590,680,770,113,122,140,230,500,555', '113,122,140,230,500,159,168,177,249,258,267,339,348,357,366,447,456,690,780,799,889', 'Active', '2025-10-23 10:12:11', '2025-10-23 10:12:11'),
+(7, '6', '0,3,6,8', '07,16,25,34,43,52,61,70,79,88,97', '699,789,159,168,177,249,258,267,339,348,357,366,447,456,690,780,114,123,150,240,330,600,222', '888,555,114,123,150,240,330,600,222,169,178,259,268,277,349,358,367,448,457,466,556,790,880,899', 'Active', '2025-10-23 10:12:11', '2025-10-23 10:12:11'),
+(8, '7', '1,2,4,7', '07,16,25,34,43,52,61,70,79,88,97', '799,889,169,178,259,268,277,349,358,367,448,457,466,556,790,880,115,124,133,160,223,250,340,700,999', '115,124,133,160,223,250,340,700,179,188,269,278,359,368,377,449,458,467,557,566,890', 'Active', '2025-10-23 10:12:11', '2025-10-23 10:12:11'),
+(9, '8', '2,5,6,8', '08,17,26,35,44,53,62,71,80,87,98', '899,179,188,269,278,359,368,377,449,458,467,557,566,890,116,125,134,170,224,233,260,350,440,800,666', '116,125,134,170,224,233,260,350,440,800,189,279,288,369,378,459,468,477,558,567,990', 'Active', '2025-10-23 10:12:11', '2025-10-23 10:12:11'),
+(10, '9', '1,4,7,8', '09,18,27,36,45,54,63,72,81,88,99', '189,279,288,369,378,459,468,477,558,567,990,117,126,135,144,180,225,234,270,360,450,900,333', '199,289,379,388,469,478,559,568,577,667,999,666,117,126,135,144,180,225,234,270,360,450,900,333', 'Active', '2025-10-23 10:12:11', '2025-10-23 10:12:11');
 
 -- --------------------------------------------------------
 
@@ -268,7 +303,8 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('HYdWtBIEahpulanMh5VS4paNlqg84eFZVhP5xaIK', 1, '192.168.1.79', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiQnZob0VrNElSRDduSXQ5Z2Y3aGpSNUdVZTJCUWpFdG9Xd3BOR3M0cSI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzY6Imh0dHA6Ly8xOTIuMTY4LjEuNzk6ODAwMC9hZG1pbi9nYW1lcyI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE7czo1NToibG9naW5fY3VzdG9tZXJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToxO30=', 1760001581);
+('eSRkJ8dHg3VM3VOSryg9zqjFL6R7zGGuxNdSZTv7', NULL, '192.168.1.32', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoia3d2WWNvcFBpNzNlam1IamN4d2drOXBnQ0lsV040TzV0dEVhYmFFbSI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzM6Imh0dHA6Ly8xOTIuMTY4LjEuNzk6ODAwMC9yZWdpc3RlciI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1761308215),
+('wjQl3tDCrDsra9D7dKOsyQALrFnR0vv9uU5Oe5Jf', NULL, '192.168.1.79', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoibTFBQzd4WFBVQWJrN3RPUmFCT0dGMkxPSUcyMDRWZ0tVcEgwemlqZSI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjQ6Imh0dHA6Ly8xOTIuMTY4LjEuNzk6ODAwMCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTU6ImxvZ2luX2N1c3RvbWVyXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1761308299);
 
 -- --------------------------------------------------------
 
@@ -348,6 +384,12 @@ ALTER TABLE `migrations`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `numbers`
+--
+ALTER TABLE `numbers`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `otps`
 --
 ALTER TABLE `otps`
@@ -423,7 +465,13 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+
+--
+-- AUTO_INCREMENT for table `numbers`
+--
+ALTER TABLE `numbers`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `otps`
