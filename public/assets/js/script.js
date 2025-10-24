@@ -177,7 +177,7 @@ function isSortedWithZero(num) {
 }
 
 btnPredict.addEventListener('click', () => {
-
+    let value = parseInt(result.value);
     console.log('id' + gameid + 'Time' + gametime);
     if (value === '' || value < 100 || value > 999 || !isSortedWithZero(value)) {
 
