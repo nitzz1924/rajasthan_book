@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\Number;
 use App\Models\Otp;
 use App\Models\Registeruser;
 use Illuminate\Auth\Events\Registered;
@@ -12,6 +13,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Livewire\Component;
 use App\Models\Game;
+
 use App\Models\predictresult;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
@@ -24,15 +26,15 @@ class Home extends Component
             return redirect('/register');
         }
         //all games
-       
+
         $games = Game::where('status', 'Active')->get();
         $predictdata = predictresult::get();
-        foreach($predictdata as $predict){
+        foreach ($predictdata as $predict) {
             $predict->gameid =  Game::where('id', $predict->gameid)->value('name');
             $predict->icon =  Game::where('id', $predict->gameid)->value('icon');
         }
-        
-        return view('livewire.home', compact('games','predictdata'));
+
+        return view('livewire.home', compact('games', 'predictdata'));
     }
 
     // registration with otp verification
@@ -121,7 +123,6 @@ class Home extends Component
             Auth::guard('customer')->login($user1);
             return redirect('/')->with('message', 'Login successful!');
         }
-
     }
     public function logout()
     {
@@ -140,8 +141,8 @@ class Home extends Component
         $records = predictresult::where('gameid', $request->input('gameid'))->whereDate('created_at', $today)->first();
 
         if ($records) {
-            $records->panna = $panna ;
-            $records->pair =   $pair ;
+            $records->panna = $panna;
+            $records->pair =   $pair;
             $records->single = $single;
             $records->save();
             return response()->json([
@@ -164,5 +165,45 @@ class Home extends Component
             'message' => 'Predict Result inserted successfully',
             'data' => $result
         ], 201);
+    }
+
+    public function getnumber($usernumber)
+    {
+        $single_data = Number::where('number', $usernumber)->value('one_digit');
+        $single_data_arr = explode(',', $single_data);
+        $three_digit_arr = [];
+
+        $single_number = $single_data_arr[rand(0, 3)];
+        $double_digit_arr =  explode(',', Number::where('number', $single_number)->value('two_digit'));
+        $double_number = $double_digit_arr[rand(0, 10)];
+        $record = Number::where('number', $double_number%10)
+            ->select('three_digit_count', 'three_digit_total')
+            ->first(); // use first() instead of get() to get single record
+        $record2 = Number::where('number', intval($double_number/10))
+            ->select('three_digit_count', 'three_digit_total')
+            ->first(); // use first() instead of get() to get single record
+
+        if ($record && $record2) {
+            // store as an array
+            $three_digit_arr[] = [
+                'three_digit_count' => $record->three_digit_count,
+                'three_digit_total' => $record->three_digit_total
+            ];
+            $three_digit_arr[] = [
+                'three_digit_count' => $record2->three_digit_count,
+                'three_digit_total' => $record2->three_digit_total
+            ];
+            // $three_digit_arr[] = $record->three_digit_count;
+            // $three_digit_arr[] = $record->three_digit_total;
+        }
+     
+
+        return response()->json([
+            'single_data_arr' => $single_data_arr,
+            'double_digit_arr' => $double_digit_arr,
+            'three_digit_arr' => $three_digit_arr,
+            'double_number' => $double_number,
+            'single_number' => $single_number
+        ]);
     }
 }
