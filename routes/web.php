@@ -14,6 +14,7 @@ Route::post('/register', [Home::class, 'register'])->name('web.register.post');
 Route::post('/verify-otp', [Home::class, 'verifyOtp'])->name('verify.otp');
 Route::post('/login', [Home::class, 'login'])->name('login');
 Route::get('/logout', [Home::class, 'logout'])->name('logout');
+Route::get('/get/number/{usernumber}', [Home::class, 'getnumber'])->name('getnumberdb');
 
 // admin auth
 Route::get('/admin/register', function () {
