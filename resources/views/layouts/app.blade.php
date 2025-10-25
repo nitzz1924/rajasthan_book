@@ -1,199 +1,281 @@
+{{-- #---------------------------------------------------🙏अंतः अस्ति प्रारंभः🙏---------------------------” --}}
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="ltr" data-bs-theme="light"
-  data-color-theme="Blue_Theme" data-layout="horizontal" data-boxed-layout="boxed" data-card="shadow">
+<html lang="en" data-layout="horizontal" data-topbar="dark" data-sidebar-size="lg" data-sidebar="dark" data-sidebar-image="none" data-preloader="disable">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="csrf-token" content="{{ csrf_token() }}">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta charset="utf-8" />
+    <title>@yield('title') | Rajasthan Book</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="Themesbrand" name="author" />
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
-  <title>Admin - Land-Squire</title>
+    <!-- jsvectormap css -->
+    <link href="{{ asset('adminAssets/libs/jsvectormap/css/jsvectormap.min.css') }}" rel="stylesheet" type="text/css" />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.bunny.net">
-  <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <!--Swiper slider css-->
+    <link href="{{ asset('adminAssets/libs/swiper/swiper-bundle.min.css') }}" rel="stylesheet" type="text/css" />
 
-  <!-- Scripts -->
-  @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <!-- Layout config Js -->
+    <script src="{{ asset('adminAssets/js/layout.js') }}"></script>
+    <!-- Bootstrap Css -->
+    <link href="{{ asset('adminAssets/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="{{ asset('adminAssets/css/icons.min.css') }}" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="{{ asset('adminAssets/css/app.min.css') }}" rel="stylesheet" type="text/css" />
 
-  <!-- Styles -->
-  @livewireStyles
-  <!-- Required meta tags -->
-
-  <!-- Favicon icon-->
-  <link rel="shortcut icon" href="{{asset('adminAssets/images/greenlogo.png')}}">
-
-  <!-- Core Css -->
-  <link rel="stylesheet" href="{{ asset('adminAssets/css/styles.css') }}" />
-  <!-- Owl Carousel  -->
-  <link rel="stylesheet" href="{{ asset('adminAssets/css/owl.carousel.min.css') }}" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-material-datetimepicker/2.7.1/css/bootstrap-material-datetimepicker.min.css">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-  <link rel="stylesheet" href="{{ asset('adminAssets/css/dataTables.bootstrap5.min.css') }}" />
-  <link rel="stylesheet" href="{{ asset('adminAssets/css/dropzone.min.css') }}" />
-  <link rel="stylesheet" href="{{ asset('adminAssets/css/quill.snow.css') }}" />
-  <link rel="stylesheet" href="{{ asset('adminAssets/css/owl.carousel.min.css') }}" />
-  <link rel="stylesheet" href="{{ asset('adminAssets/css/daterangepicker.css') }}" />
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.css">
-
-
-
+    <link href="{{ asset('adminAssets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('adminAssets/libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('adminAssets/libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css') }}" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="{{asset('adminAssets/libs/dropzone/dropzone.css')}}" type="text/css" />
+    <link rel="stylesheet" href="{{asset('adminAssets/libs/filepond/filepond.min.css')}}" type="text/css" />
+    <link rel="stylesheet" href="{{asset('adminAssets/libs/filepond-plugin-image-preview/filepond-plugin-image-preview.min.css')}}">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="{{asset('adminAssets/libs/quill/quill.snow.css')}}" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
 </head>
 
 <body>
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+        <header id="page-topbar">
+            <div class="layout-width">
+                <div class="navbar-header">
+                    <div class="d-flex">
+                        <!-- LOGO -->
+                        <div class="navbar-brand-box horizontal-logo">
+                            <a href="index.html" class="logo logo-dark">
+                                <span class="logo-sm">
+                                    <img src="{{asset('adminAssets/images/oldlogo.png')}}" alt="" height="22" />
+                                </span>
+                                <span class="logo-lg">
+                                    <img src="{{asset('adminAssets/images/oldlogo.png')}}" alt="" height="17" />
+                                </span>
+                            </a>
 
+                            <a href="index.html" class="logo logo-light">
+                                <span class="logo-sm">
+                                    <img src="{{asset('adminAssets/images/oldlogo.png')}}" alt="" height="22" />
+                                </span>
+                                <span class="logo-lg">
+                                    <img src="{{asset('adminAssets/images/oldlogo.png')}}" alt="" height="17" />
+                                </span>
+                            </a>
+                        </div>
 
-  <div id="main-wrapper">
-    <aside class="left-sidebar with-vertical">
-      <div>
-        <!-- ---------------------------------- -->
-        <!-- Start Vertical Layout Sidebar -->
-        <!-- ---------------------------------- -->
-        <div class="brand-logo d-flex align-items-center justify-content-between">
-          <a href="../horizontal/index.html" class="text-nowrap logo-img">
-            <img src="../assets/images/logos/dark-logo.svg" class="dark-logo" alt="Logo-Dark" />
-            <img src="../assets/images/logos/light-logo.svg" class="light-logo" alt="Logo-light" />
-          </a>
-          <a href="javascript:void(0)" class="sidebartoggler ms-auto text-decoration-none fs-5 d-block d-xl-none">
-            <i class="ti ti-x"></i>
-          </a>
-        </div>
+                        <button type="button" class="btn btn-sm px-3 fs-16 header-item vertical-menu-btn topnav-hamburger" id="topnav-hamburger-icon">
+                            <span class="hamburger-icon">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+                    </div>
 
-        <nav class="sidebar-nav scroll-sidebar" data-simplebar>
-          <ul id="sidebarnav">
-            <li class="nav-small-cap">
-              <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
-              <span class="hide-menu">Menu</span>
-            </li>
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="{{ Route('dashboard') }}" aria-expanded="false">
-                <span>
-                  <i class="ti ti-layout-grid"></i>
-                </span>
-                <span class="hide-menu">Dashboard</span>
-              </a>
-            </li>
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="{{ Route('admin.users') }}" aria-expanded="false">
-                <span>
-                  <i class="ti ti-layout-grid"></i>
-                </span>
-                <span class="hide-menu">All Users</span>
-              </a>
-            </li>
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="{{ Route('admin.addgames') }}" aria-expanded="false">
-                <span>
-                  <i class="ti ti-layout-grid"></i>
-                </span>
-                <span class="hide-menu">All Games</span>
-              </a>
-            </li>
-          </ul>
-        </nav>
+                    <div class="d-flex align-items-center">
+                        <div class="dropdown d-md-none topbar-head-dropdown header-item">
+                            <button type="button" class="btn btn-icon btn-topbar btn-ghost-secondary rounded-circle" id="page-header-search-dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="bx bx-search fs-22"></i>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end p-0" aria-labelledby="page-header-search-dropdown">
+                                <form class="p-3">
+                                    <div class="form-group m-0">
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" placeholder="Search ..." aria-label="Recipient's username" />
+                                            <button class="btn btn-primary" type="submit">
+                                                <i class="mdi mdi-magnify"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
 
-        <div class="fixed-profile p-3 mx-4 mb-2 bg-secondary-subtle rounded mt-3">
-          <div class="hstack gap-3">
-            <div class="john-img">
-              <img src="../assets/images/profile/user-1.jpg" class="rounded-circle" width="40" height="40"
-                alt="modernize-img" />
+                        <div class="ms-1 header-item d-none d-sm-flex">
+                            <button type="button" class="btn btn-icon btn-topbar btn-ghost-secondary rounded-circle" data-toggle="fullscreen">
+                                <i class="bx bx-fullscreen fs-22"></i>
+                            </button>
+                        </div>
+
+                        <div class="ms-1 header-item d-none d-sm-flex">
+                            <button type="button" class="btn btn-icon btn-topbar btn-ghost-secondary rounded-circle light-dark-mode">
+                                <i class="bx bx-moon fs-22"></i>
+                            </button>
+                        </div>
+
+                        <div class="dropdown ms-sm-3 header-item topbar-user">
+                            <button type="button" class="btn" id="page-header-user-dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="d-flex align-items-center">
+                                    <img class="rounded-circle header-profile-user" src="{{asset('adminAssets/images/defaultuser.png')}}" alt="Header Avatar" />
+                                    <span class="text-start ms-xl-2">
+                                        @if (Auth::user())
+                                        <span class="d-none d-xl-inline-block ms-1 fw-medium user-name-text">
+                                            {{ Auth::user()->name }}
+                                        </span>
+                                        @else
+                                        <span class="d-none d-xl-inline-block ms-1 fw-medium user-name-text">
+                                            Guest User
+                                        </span>
+                                        @endif
+                                    </span>
+                                </span>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-end">
+                                <a class="dropdown-item" href="{{ route('admin.adminprofile') }}"><i class="mdi mdi-account-circle text-muted fs-16 align-middle me-1"></i>
+                                    <span class="align-middle">Profile</span></a>
+                                <form method="POST" action="{{route('logoutuser')}}" x-data>
+                                    @csrf
+                                    <button type="submit" class="dropdown-item" href="auth-lockscreen-basic.html"><i class="mdi mdi-logout text-muted fs-16 align-middle me-1"></i>
+                                        <span class="align-middle">{{ __('Log Out') }}</span></button>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="john-title">
-              <h6 class="mb-0 fs-4 fw-semibold">Mathew</h6>
-              <span class="fs-2">Designer</span>
+        </header>
+        <div id="removeNotificationModal" class="modal fade zoomIn" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="NotificationModalbtn-close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mt-2 text-center">
+                            <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop" colors="primary:#f7b84b,secondary:#f06548" style="width: 100px; height: 100px">
+                            </lord-icon>
+                            <div class="mt-4 pt-2 fs-15 mx-4 mx-sm-5">
+                                <h4>Are you sure ?</h4>
+                                <p class="text-muted mx-4 mb-0">
+                                    Are you sure you want to remove this Notification ?
+                                </p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
+                            <button type="button" class="btn w-sm btn-light" data-bs-dismiss="modal">
+                                Close
+                            </button>
+                            <button type="button" class="btn w-sm btn-danger" id="delete-notification">
+                                Yes, Delete It!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.modal-content -->
             </div>
-            <button class="border-0 bg-transparent text-primary ms-auto" tabindex="0" type="button" aria-label="logout"
-              data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="logout">
-              <i class="ti ti-power fs-6"></i>
-            </button>
-          </div>
+            <!-- /.modal-dialog -->
         </div>
+        <div class="vertical-overlay"></div>
+        @include('navigation-menu')
+        @stack('title')
 
-        <!-- ---------------------------------- -->
-        <!-- Start Vertical Layout Sidebar -->
-        <!-- ---------------------------------- -->
-      </div>
-    </aside>
-    <div class="page-wrapper">
-      @include('livewire.admin.adminheader')
-      @stack('title')
-      <div class="body-wrapper">
-        {{ $slot }}
-      </div>
+        <div class="main-content">
+            <div class="page-content">
+                {{ $slot }}
+            </div>
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <script>
+                                document.write(new Date().getFullYear());
+
+                            </script>
+                            © Rajasthan Book
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-sm-end d-none d-sm-block">
+                                Design & Develop by YUVMEDIA
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
     </div>
-  </div>
-  {{-- <div class="dark-transparent sidebartoggler"></div> --}}
-  <script src=" https://cdn.jsdelivr.net/npm/sweetalert2@11.13.2/dist/sweetalert2.all.min.js"></script>
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ asset('adminAssets/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('adminAssets/libs/simplebar/simplebar.min.js') }}"></script>
+    <script src="{{ asset('adminAssets/libs/node-waves/waves.min.js') }}"></script>
+    <script src="{{ asset('adminAssets/libs/feather-icons/feather.min.js') }}"></script>
+    <script src="{{ asset('adminAssets/js/pages/plugins/lord-icon-2.1.0.js') }}"></script>
+    <script src="{{ asset('adminAssets/js/plugins.js') }}"></script>
+
+    <!-- apexcharts -->
+    <script src="{{ asset('adminAssets/libs/apexcharts/apexcharts.min.js') }}"></script>
+
+    <!-- Vector map-->
+    <script src="{{ asset('adminAssets/libs/jsvectormap/js/jsvectormap.min.js') }}"></script>
+    <script src="{{ asset('adminAssets/libs/jsvectormap/maps/world-merc.js') }}"></script>
+
+    <!--Swiper slider js-->
+    <script src="{{ asset('adminAssets/libs/swiper/swiper-bundle.min.js') }}"></script>
 
 
-  <!-- Import Js Files -->
-  <script src="{{ asset('adminAssets/js/vendor.min.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/bootstrap.bundle.min.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/simplebar.min.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/app.init.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/theme.js') }}"></script>
-  {{-- Horizontal layout scripts --}}
+    <!-- Dashboard init -->
+    <script src="{{ asset('adminAssets/js/pages/dashboard-ecommerce.init.js') }}"></script>
 
-  <script src="{{ asset('adminAssets/js/app.min.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/sidebarmenu.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/dropzone.min.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/quill.min.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/quill-init.js') }}"></script>
+    <!-- App js -->
+    <script src="{{ asset('adminAssets/js/app.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+    <script src="https://cdn.datatables.net/2.0.1/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.0.0/js/dataTables.buttons.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.0.0/js/buttons.dataTables.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.0.0/js/buttons.html5.min.js"></script>
+    <script src="{{asset('assets/js/pages/form-advanced.init.js')}}"></script>
 
-  <script src="{{ asset('adminAssets/js/iconify-icon.min.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/owl.carousel.min.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/apexcharts.min.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/dashboard.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/select2.full.min.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/select2.min.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/select2.init.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/jquery.dataTables.min.js') }}"></script>
-
-
-  <script src="https://cdn.jsdelivr.net/npm/@tabler/icons@1.74.0/icons-react/dist/index.umd.min.js"></script>
-  <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
-  <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
-  <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
-  <script src="{{ asset('adminAssets/js/moment.min.js') }}"></script>
-  <script
-    src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-material-datetimepicker/2.7.1/js/bootstrap-material-datetimepicker.min.js"></script>
-  <script src="{{ asset('adminAssets/js/material-datepicker-init.js') }}"></script>
-  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
-
-  <script src="{{ asset('adminAssets/js/datatable-advanced.init.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/owl.carousel.min.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/productDetail.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/daterangepicker.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/daterangepicker-init.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/jquery-ui.min.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/kanban.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/map.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/bootstarpvalidation.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/custom-validation-init.js') }}"></script>
-
-  <script src="https://rawgit.com/Logicify/jquery-locationpicker-plugin/master/dist/locationpicker.jquery.js"></script>
-  <script src="https://cdnjs.com/libraries/Chart.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-tagsinput/0.8.0/bootstrap-tagsinput.min.js"></script>
-  <script>
-    $('.floating-labels .form-control').on('focus blur', function (e) {
-      $(this).parents('.form-group').toggleClass('focused', (e.type === 'focus' || this.value.length > 0));
-    }).trigger('blur');
-
-  </script>
-  <script src="{{ asset('adminAssets/js/jquery.dataTables.min.js') }}"></script>
-  <script src="{{ asset('adminAssets/js/datatable-basic.init.js') }}"></script>
+    <script src="{{asset('adminAssets/libs/dropzone/dropzone-min.js')}}"></script>
+    <script src="{{asset('adminAssets/libs/filepond/filepond.min.js')}}"></script>
+    <script src="{{asset('adminAssets/libs/filepond-plugin-image-preview/filepond-plugin-image-preview.min.js')}}"></script>
+    <script src="{{asset('adminAssets/libs/filepond-plugin-file-validate-size/filepond-plugin-file-validate-size.min.js')}}"></script>
+    <script src="{{asset('adminAssets/libs/filepond-plugin-image-exif-orientation/filepond-plugin-image-exif-orientation.min.js')}}"></script>
+    <script src="{{asset('adminAssets/libs/filepond-plugin-file-encode/filepond-plugin-file-encode.min.js')}}"></script>
+    <script src="{{asset('adminAssets/js/pages/form-file-upload.init.js')}}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="{{asset('adminAssets/libs/%40ckeditor/ckeditor5-build-classic/build/ckeditor.js')}}"></script>
+    <script src="{{asset('adminAssets/libs/quill/quill.min.js')}}"></script>
+    <script src="{{asset('adminAssets/js/pages/form-editor.init.js')}}"></script>
 
 
+    @if (session('success'))
+    <script>
+        // Display SweetAlert for success message
+        Swal.fire({
+            title: "Success!"
+            , text: "{{ session('success') }}"
+            , icon: "success"
+            , confirmButtonClass: "btn btn-primary w-xs me-2 mt-2"
+            , buttonsStyling: true
+            , showCancelButton: true
+            , showCloseButton: true
+        , });
+
+    </script>
+    @endif
+
+    @if (session('error'))
+    <script>
+        // Display SweetAlert for error message
+        Swal.fire({
+            title: "Error!"
+            , text: "{{ session('error') }}"
+            , icon: "error"
+            , confirmButtonClass: "btn btn-primary w-xs me-2 mt-2"
+            , buttonsStyling: true
+            , showCloseButton: true
+        , });
+
+    </script>
+    @endif
 </body>
 
 </html>
