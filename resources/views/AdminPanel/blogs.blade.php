@@ -111,7 +111,7 @@
                                             </ul>
                                         </td>
                                         <td>
-                                            <a href="{{ route('addnewblog') }}">
+                                            <a href="{{ route('admin.addQuestions',['id'=> $quizz->id]) }}">
                                                 <button type="button" class="btn btn-outline-primary btn-sm  waves-effect waves-light"><i class=" ri-questionnaire-line align-bottom me-1"></i> Add Questions</button>
                                             </a>
                                         </td>

@@ -8,6 +8,7 @@ use App\Models\BookDelivery;
 use App\Models\DeliveryBoy;
 use App\Models\GroupType;
 use App\Models\PricingDetail;
+use App\Models\Question;
 use App\Models\Quizz;
 use App\Models\RegisterUser;
 use App\Models\FormAttribute;
@@ -291,5 +292,27 @@ class AdminStores extends Controller
             return back()->with('error', $e->getMessage());
         }
     }
-
+    public function InsertQuestion(Request $request)
+    {
+        try {
+            $question = Question::create([
+                'quiz_id' => $request->input('quiz_id'),
+                'question_text' => $request->input('question_text'),
+                'question_type' => $request->input('question_type'),
+                'media_url' => $request->input('media_url'),
+                'marks_positive' => $request->input('marks_positive'),
+                'options' => is_array($request->input('options')) ? json_encode($request->input('options')) : $request->input('options'),
+            ]);
+            return response()->json([
+                'success' => true,
+                'question' => [
+                    'id' => $question->id,
+                    'question_text' => $question->question_text,
+                    'options' => json_decode($question->options, true) 
+                ]
+            ], 201);
+        } catch (Exception $e) {
+            return response()->json(['error' => true, 'errmsg' => $e->getMessage()], 500);
+        }
+    }
 }

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 14, 2025 at 11:46 AM
+-- Generation Time: Oct 25, 2025 at 03:40 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -18,35 +18,8 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `cinderalla_dashboard`
+-- Database: `rajasthan_book`
 --
-
--- --------------------------------------------------------
-
---
--- Table structure for table `blogs`
---
-
-CREATE TABLE `blogs` (
-  `id` int(11) NOT NULL,
-  `blogname` varchar(255) DEFAULT NULL,
-  `blogcategories` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`blogcategories`)),
-  `blogthumbnail` varchar(255) DEFAULT NULL,
-  `blogdescription` text DEFAULT NULL,
-  `metakeywords` text DEFAULT NULL,
-  `tags` text DEFAULT NULL,
-  `metadescription` text DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `blogs`
---
-
-INSERT INTO `blogs` (`id`, `blogname`, `blogcategories`, `blogthumbnail`, `blogdescription`, `metakeywords`, `tags`, `metadescription`, `created_at`, `updated_at`) VALUES
-(16, 'Awasthi Institute Of Paramedical Science', '[\"Travel\",\"New Tour\"]', '1755078315_pexels-anton-8100-46924.jpg', '<p>Do you want me to also make it so that when you submit the form, it automatically sends Quill’s content into a hidden for Laravel?</p>', '[\"This\",\"is\",\"meta\",\"keywords\"]', '[\"uu\",\"pp\",\"ll\"]', 'sdfffffffffffffffffdsfsdfdsf', '2025-08-13 09:45:15', '2025-08-13 12:24:47'),
-(17, 'Testing Editing', '[\"Travel\",\"New Tour\"]', '1760434413_pexels-anton-8100-46924.jpg', '<p>This error means Laravel can’t find the file — which is crucial for running the framework. That file is generated when you install dependencies using <strong>Composer</strong>.</p>', '[\"meta t\",\"meta 2\",\"meta 3\"]', '[\"uu\",\"pp\",\"ll\"]', 'This error means Laravel can’t find the vendor/autoload.php file — which is crucial for running the framework. That file is generated when you install dependencies using Composer.', '2025-10-14 04:03:33', '2025-10-14 04:05:58');
 
 -- --------------------------------------------------------
 
@@ -65,8 +38,10 @@ CREATE TABLE `cache` (
 --
 
 INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('cinderellatravel-cache-d8c7a5e34f51b270f97387f53d3aeca2', 'i:1;', 1760435012),
-('cinderellatravel-cache-d8c7a5e34f51b270f97387f53d3aeca2:timer', 'i:1760435012;', 1760435012);
+('cinderellatravel-cache-d8c7a5e34f51b270f97387f53d3aeca2', 'i:1;', 1760591702),
+('cinderellatravel-cache-d8c7a5e34f51b270f97387f53d3aeca2:timer', 'i:1760591702;', 1760591702),
+('rajasthan-book-cache-08dffde1e003102f32eef787cf8e47e4', 'i:2;', 1761385088),
+('rajasthan-book-cache-08dffde1e003102f32eef787cf8e47e4:timer', 'i:1761385088;', 1761385088);
 
 -- --------------------------------------------------------
 
@@ -150,9 +125,8 @@ CREATE TABLE `masters` (
 --
 
 INSERT INTO `masters` (`id`, `label`, `type`, `created_at`, `updated_at`) VALUES
-(53, 'Blog', 'Master', '2025-08-13 06:40:44', '2025-08-13 06:40:44'),
-(54, 'Travel', 'Blog', '2025-08-13 06:40:53', '2025-08-13 06:40:53'),
-(55, 'New Tour', 'Blog', '2025-08-13 06:41:11', '2025-08-13 06:41:11');
+(56, 'Question Type', 'Master', '2025-10-25 07:46:39', '2025-10-25 07:46:39'),
+(57, 'Cricket', 'Question Type', '2025-10-25 07:46:52', '2025-10-25 07:46:52');
 
 -- --------------------------------------------------------
 
@@ -218,6 +192,62 @@ CREATE TABLE `personal_access_tokens` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `questions`
+--
+
+CREATE TABLE `questions` (
+  `id` int(11) NOT NULL,
+  `quiz_id` varchar(255) DEFAULT NULL,
+  `question_text` varchar(255) DEFAULT NULL,
+  `question_type` varchar(255) DEFAULT NULL,
+  `media_url` varchar(255) DEFAULT NULL,
+  `marks_positive` varchar(255) DEFAULT NULL,
+  `options` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `questions`
+--
+
+INSERT INTO `questions` (`id`, `quiz_id`, `question_text`, `question_type`, `media_url`, `marks_positive`, `options`, `created_at`, `updated_at`) VALUES
+(3, '2', 'Who holds the record for the most runs in a single ODI inning?', 'text', 'file:///F:/ADMIN%20AND%20WEBSITE%20THEMES/Velzon/apps-crypto-transactions.html', '20', '[{\"label\":\"Sachin Tendulkar\",\"value\":0},{\"label\":\"Rohit Sharma\",\"value\":1},{\"label\":\"Virat Kohli\",\"value\":0},{\"label\":\"Brian Lara\",\"value\":0}]', '2025-10-25 07:27:24', '2025-10-25 07:27:24'),
+(5, '2', 'Which bowler has taken the most wickets in Test cricket?', 'text', 'file:///F:/ADMIN%20AND%20WEBSITE%20THEMES/Velzon/apps-crypto-transactions.html', '60', '[{\"label\":\"Shane Warne\",\"value\":0},{\"label\":\"Muttiah Muralitharan\",\"value\":1},{\"label\":\"Anil Kumble\",\"value\":0},{\"label\":\"James Anderson\",\"value\":0}]', '2025-10-25 07:42:39', '2025-10-25 07:42:39'),
+(7, '2', 'Who was the captain of India when they won the 2011 ICC Cricket World Cup?', 'text', 'file:///F:/ADMIN%20AND%20WEBSITE%20THEMES/Velzon/apps-crypto-transactions.html', '500', '[{\"label\":\"Sourav Ganguly\",\"value\":0},{\"label\":\"Virat Kohli\",\"value\":0},{\"label\":\"Rahul Dravid\",\"value\":0},{\"label\":\"MS Dhoni\",\"value\":1}]', '2025-10-25 07:58:59', '2025-10-25 07:58:59');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `quizzes`
+--
+
+CREATE TABLE `quizzes` (
+  `id` int(11) NOT NULL,
+  `quizztitle` varchar(255) DEFAULT NULL,
+  `starttime` varchar(255) DEFAULT NULL,
+  `endtime` varchar(255) DEFAULT NULL,
+  `durationseconds` varchar(255) DEFAULT NULL,
+  `participationprice` varchar(255) DEFAULT NULL,
+  `currency` varchar(255) DEFAULT NULL,
+  `quizzdescription` text DEFAULT NULL,
+  `quizzcoverimage` varchar(255) DEFAULT NULL,
+  `quizzstatus` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `quizzes`
+--
+
+INSERT INTO `quizzes` (`id`, `quizztitle`, `starttime`, `endtime`, `durationseconds`, `participationprice`, `currency`, `quizzdescription`, `quizzcoverimage`, `quizzstatus`, `created_at`, `updated_at`) VALUES
+(1, 'Cricket Quizz', '2025-10-25T16:12', '2025-10-25T19:12', '0', '0', 'INR', 'sdfsdddddddddddddddddfdsf', '1761390950_FnkWDXIXoAEEUZt.jpeg', 'published', '2025-10-25 05:13:04', '2025-10-25 05:46:25'),
+(2, 'Main Quizz', '2025-10-25T16:52', '2025-10-25T16:52', '0', '0', 'INR', 'This is Quizz Description', '1761391398_pexels-anton-8100-46924.jpg', 'published', '2025-10-25 05:53:18', '2025-10-25 07:44:15');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `register_companies`
 --
 
@@ -268,14 +298,6 @@ CREATE TABLE `register_users` (
   `registrationstatus` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `register_users`
---
-
-INSERT INTO `register_users` (`id`, `mobilenumber`, `email`, `verifystatus`, `activationstatus`, `created_at`, `updated_at`, `otp`, `username`, `activationRequest`, `myroles`, `profile`, `registrationstatus`) VALUES
-(44, '1234567899', 'anshulyuvmedia@gmail.com', '1', 'activate', '2024-11-08 04:34:44', '2025-08-04 05:34:48', '329232', 'Anshul Kumar', 'Complete', '[\"Create\",\"Edit\",\"Delete\"]', '1747986808_1737716083_agent-6.jpg', 'verify'),
-(47, '2234343454', 'nitesh.yuvmedia@gmail.com', '1', 'activate', '2025-01-18 04:34:44', '2025-08-01 13:22:18', '692254', 'Nitesh Sharma', 'Complete', '[\"Delete\"]', NULL, 'verify');
-
 -- --------------------------------------------------------
 
 --
@@ -296,8 +318,7 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('D1CxENqNVFV3k1q8UbsCcYgONw5xX6fiQnDcyaFw', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiNEN5UVJVOEtpc0o2U21GdWR1U0pFT2JwSGVlWEwyN2owc1BacG5yMiI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9kYXNoYm9hcmQiO31zOjIxOiJwYXNzd29yZF9oYXNoX3NhbmN0dW0iO3M6NjA6IiQyeSQxMiQuYVBxUTU2cFZWeDkudWdTVWxQb3YucktKc0tRdXJZSHU2RUtHdks1ZTZTQ3A3WFJuRnFyRyI7czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1760435181),
-('HTxFwnljWxiAoN94MaOUsU9AzYvh7hF55CSAXvHU', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiV1BTSW5tSmtqRUViMDhVYm9tZGdybHJuN0liTUtHVmt0MjliYTlXUyI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9kYXNoYm9hcmQiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToxO3M6MjE6InBhc3N3b3JkX2hhc2hfc2FuY3R1bSI7czo2MDoiJDJ5JDEyJC5hUHFRNTZwVlZ4OS51Z1NVbFBvdi5yS0pzS1F1cllIdTZFS0d2SzVlNlNDcDdYUm5GcXJHIjt9', 1760428334);
+('ReddN9UOZV0y14INi0yvY70Qeg3nuoLVXOKPvk7V', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiZmdZYW02eVhxVGx4cm90YW5KY3FwVU5iRmpYM2c5UVg1eUl5NnB0SCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzU6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hZG1pbi9xdWl6emVzIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTtzOjIxOiJwYXNzd29yZF9oYXNoX3NhbmN0dW0iO3M6NjA6IiQyeSQxMiQuYVBxUTU2cFZWeDkudWdTVWxQb3YucktKc0tRdXJZSHU2RUtHdks1ZTZTQ3A3WFJuRnFyRyI7fQ==', 1761399580);
 
 -- --------------------------------------------------------
 
@@ -326,17 +347,11 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `two_factor_secret`, `two_factor_recovery_codes`, `two_factor_confirmed_at`, `remember_token`, `current_team_id`, `profile_photo_path`, `created_at`, `updated_at`) VALUES
-(1, 'Lamaira Travels', 'cinderella@gmail.com', NULL, '$2y$12$.aPqQ56pVVx9.ugSUlPov.rKJsKQurYHu6EKGvK5e6SCp7XRnFqrG', NULL, NULL, NULL, '4HYCHsYpzdtBWR6w2chuj2m87zP5bsFFAZpyAeEOcN8lfYXvRxo0uMLlfZxR', NULL, NULL, '2024-09-04 04:20:07', '2025-08-05 12:56:19');
+(1, 'Rajasthan Book', 'rajbook@gmail.com', NULL, '$2y$12$.aPqQ56pVVx9.ugSUlPov.rKJsKQurYHu6EKGvK5e6SCp7XRnFqrG', NULL, NULL, NULL, '4HYCHsYpzdtBWR6w2chuj2m87zP5bsFFAZpyAeEOcN8lfYXvRxo0uMLlfZxR', NULL, NULL, '2024-09-04 04:20:07', '2025-08-05 12:56:19');
 
 --
 -- Indexes for dumped tables
 --
-
---
--- Indexes for table `blogs`
---
-ALTER TABLE `blogs`
-  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `cache`
@@ -397,6 +412,18 @@ ALTER TABLE `personal_access_tokens`
   ADD KEY `personal_access_tokens_tokenable_type_tokenable_id_index` (`tokenable_type`,`tokenable_id`);
 
 --
+-- Indexes for table `questions`
+--
+ALTER TABLE `questions`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `quizzes`
+--
+ALTER TABLE `quizzes`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `register_companies`
 --
 ALTER TABLE `register_companies`
@@ -428,12 +455,6 @@ ALTER TABLE `users`
 --
 
 --
--- AUTO_INCREMENT for table `blogs`
---
-ALTER TABLE `blogs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
-
---
 -- AUTO_INCREMENT for table `failed_jobs`
 --
 ALTER TABLE `failed_jobs`
@@ -449,7 +470,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `masters`
 --
 ALTER TABLE `masters`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=58;
 
 --
 -- AUTO_INCREMENT for table `migrations`
@@ -462,6 +483,18 @@ ALTER TABLE `migrations`
 --
 ALTER TABLE `personal_access_tokens`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `questions`
+--
+ALTER TABLE `questions`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT for table `quizzes`
+--
+ALTER TABLE `quizzes`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `register_companies`

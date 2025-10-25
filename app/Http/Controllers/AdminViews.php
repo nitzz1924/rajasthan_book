@@ -9,6 +9,7 @@ use App\Models\FormAttribute;
 use App\Models\Master;
 use App\Models\PreetiZinta;
 use App\Models\PricingDetail;
+use App\Models\Question;
 use App\Models\Quizz;
 use App\Models\RegisterUser;
 use Illuminate\Http\Request;
@@ -77,5 +78,10 @@ class AdminViews extends Controller
         $categories = Master::where('type', 'Blog')->get();
         return view('AdminPanel.editblog',compact('data','categories'));
     }
-
+     public function addQuestions($id)
+    {
+        $quizz = Quizz::find($id);
+        $questions = Question::orderByDesc('created_at')->where('quiz_id',$id)->get();
+        return view('AdminPanel.addQuestions',compact('quizz','questions'));
+    }
 }
