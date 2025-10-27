@@ -10,6 +10,7 @@ use App\Models\GroupType;
 use App\Models\PricingDetail;
 use App\Models\Question;
 use App\Models\Quizz;
+use App\Models\Ranking;
 use App\Models\RegisterUser;
 use App\Models\FormAttribute;
 use Exception;
@@ -308,11 +309,49 @@ class AdminStores extends Controller
                 'question' => [
                     'id' => $question->id,
                     'question_text' => $question->question_text,
-                    'options' => json_decode($question->options, true) 
+                    'options' => json_decode($question->options, true)
                 ]
             ], 201);
         } catch (Exception $e) {
             return response()->json(['error' => true, 'errmsg' => $e->getMessage()], 500);
+        }
+    }
+    public function addRank(Request $request)
+    {
+        try {
+            $ranks = Ranking::create([
+                'quizz_id' => $request->input('quizz_id'),
+                'rank' => $request->input('rank'),
+                'rank_price' => $request->input('rank_price'),
+                'description' => $request->input('rankdescription'),
+            ]);
+            return back()->with('success', 'Rank added..!!!');
+        } catch (Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
+    }
+    public function updateRank(Request $request)
+    {
+        try {
+            $rank = Ranking::findOrFail($request->input('rank_id'));
+            $rank->update([
+                'rank' => $request->input('rank'),
+                'rank_price' => $request->input('rank_price'),
+                'description' => $request->input('rankdescription'),
+            ]);
+            return back()->with('success', 'Rank Updated..!!!');
+        } catch (Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
+    }
+    public function deleteRank($id)
+    {
+        try {
+            $data = Ranking::find($id);
+            $data->delete();
+            return back()->with('success', " Deleted..!!!");
+        } catch (Exception $e) {
+            return back()->with('error', $e->getMessage());
         }
     }
 }

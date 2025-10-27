@@ -11,6 +11,7 @@ use App\Models\PreetiZinta;
 use App\Models\PricingDetail;
 use App\Models\Question;
 use App\Models\Quizz;
+use App\Models\Ranking;
 use App\Models\RegisterUser;
 use Illuminate\Http\Request;
 use App\Models\UserMaster;
@@ -26,7 +27,7 @@ class AdminViews extends Controller
     {
         $masterdata = Master::orderBy('created_at', 'desc')->get();
         $data = Master::where('type', 'Master')->get();
-        return view('AdminPanel.master', compact('masterdata','data'));
+        return view('AdminPanel.master', compact('masterdata', 'data'));
     }
 
     public function submaster()
@@ -44,7 +45,7 @@ class AdminViews extends Controller
     {
         $allquizzes = Quizz::orderByDesc('created_at')->get();
         $quizzcnt = Quizz::count();
-        return view('AdminPanel.blogs',compact('allquizzes','quizzcnt'));
+        return view('AdminPanel.blogs', compact('allquizzes', 'quizzcnt'));
     }
     public function addnewblog()
     {
@@ -74,14 +75,20 @@ class AdminViews extends Controller
     }
     public function editBlog($id)
     {
-        $data = Blog::where('id',$id)->first();
+        $data = Blog::where('id', $id)->first();
         $categories = Master::where('type', 'Blog')->get();
-        return view('AdminPanel.editblog',compact('data','categories'));
+        return view('AdminPanel.editblog', compact('data', 'categories'));
     }
-     public function addQuestions($id)
+    public function addQuestions($id)
     {
-        $quizz = Quizz::find($id);
-        $questions = Question::orderByDesc('created_at')->where('quiz_id',$id)->get();
-        return view('AdminPanel.addQuestions',compact('quizz','questions'));
+        $quizz = Quizz::find(decrypt($id));
+        $questions = Question::orderByDesc('created_at')->where('quiz_id', decrypt($id))->get();
+        return view('AdminPanel.addQuestions', compact('quizz', 'questions'));
+    }
+    public function addRankings($id)
+    {
+        $quizz = Quizz::find(decrypt($id));
+        $ranks = Ranking::orderByDesc('created_at')->where('quizz_id', decrypt($id))->get();
+        return view('AdminPanel.addRankings', compact('quizz', 'ranks'));
     }
 }

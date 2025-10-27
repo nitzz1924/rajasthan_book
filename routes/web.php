@@ -39,6 +39,7 @@ Route::controller(AdminViews::class)->group(function () {
     Route::get('/admin/userprofile/{id}', 'userprofile')->name('admin.userprofile');
     Route::get('/admin/adminprofile', 'adminprofile')->name('admin.adminprofile');
     Route::get('/admin/addQuestions/{id}', 'addQuestions')->name('admin.addQuestions');
+    Route::get('/admin/addRankings/{id}', 'addRankings')->name('admin.addRankings');
 });
 
 Route::controller(AdminStores::class)->group(function () {
@@ -57,4 +58,7 @@ Route::controller(AdminStores::class)->group(function () {
     Route::post('/updateQuizz', 'updateQuizz')->name('admin.updateQuizz');
     Route::get('/deleteQuizz/{id}', 'deleteQuizz')->name('deleteQuizz');
     Route::post('/InsertQuestion', 'InsertQuestion')->name('admin.InsertQuestion');
+    Route::post('/addRank', 'addRank')->name('admin.addRank');
+    Route::post('/updateRank', 'updateRank')->name('admin.updateRank');
+    Route::get('/deleteRank/{id}', 'deleteRank')->name('deleteRank');
 });

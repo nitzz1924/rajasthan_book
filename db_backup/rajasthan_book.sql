@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 25, 2025 at 03:40 PM
+-- Generation Time: Oct 27, 2025 at 10:46 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -149,7 +149,10 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (2, '0001_01_01_000001_create_cache_table', 1),
 (3, '0001_01_01_000002_create_jobs_table', 1),
 (4, '2024_09_04_094609_add_two_factor_columns_to_users_table', 1),
-(5, '2024_09_04_094634_create_personal_access_tokens_table', 1);
+(5, '2024_09_04_094634_create_personal_access_tokens_table', 1),
+(6, '2025_08_13_055121_add_two_factor_columns_to_users_table', 2),
+(7, '2025_08_13_055155_create_personal_access_tokens_table', 3),
+(8, '2025_10_27_070105_create_rankings_table', 3);
 
 -- --------------------------------------------------------
 
@@ -248,6 +251,30 @@ INSERT INTO `quizzes` (`id`, `quizztitle`, `starttime`, `endtime`, `durationseco
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `rankings`
+--
+
+CREATE TABLE `rankings` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `quizz_id` varchar(255) DEFAULT NULL,
+  `rank` varchar(255) DEFAULT NULL,
+  `rank_price` varchar(255) DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `rankings`
+--
+
+INSERT INTO `rankings` (`id`, `quizz_id`, `rank`, `rank_price`, `description`, `created_at`, `updated_at`) VALUES
+(1, '2', '16', '4000', 'The data is being provided to the clients on an \"as is\" and \"what-is\" basis as provided by the trading member. The Exchange shall not be liable for any delays, errors, omissions, commissions, inaccuracies in rendering the data. In no event shall the Exchange be liable for any damages, including without limitation direct or indirect, special, incidental, or consequential damages, losses or expenses arising in connection with the data provided by the Exchange through this facility.', '2025-10-27 02:51:29', '2025-10-27 04:11:25'),
+(2, '2', '16', '200', 'You are requested to note that in the event of trading member being declared as defaulter/expelled, all transactions executed on the exchange trading platform within 90 calendar days prior to the effective date of disablement of the trading member or after the latest monthly/quarterly settlement date, if any, in respect of the claimant whichever is later shall be considered eligible for compensation from IPFT subject to Rules, Byelaws, Regulations, guidelines etc. of the Exchange and SEBI circulars and subject to the appropriate norms laid down by the relevant Committee. For details, you may refer the policy hosted on the website', '2025-10-27 02:57:31', '2025-10-27 02:57:31');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `register_companies`
 --
 
@@ -318,7 +345,7 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('ReddN9UOZV0y14INi0yvY70Qeg3nuoLVXOKPvk7V', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiZmdZYW02eVhxVGx4cm90YW5KY3FwVU5iRmpYM2c5UVg1eUl5NnB0SCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzU6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hZG1pbi9xdWl6emVzIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTtzOjIxOiJwYXNzd29yZF9oYXNoX3NhbmN0dW0iO3M6NjA6IiQyeSQxMiQuYVBxUTU2cFZWeDkudWdTVWxQb3YucktKc0tRdXJZSHU2RUtHdks1ZTZTQ3A3WFJuRnFyRyI7fQ==', 1761399580);
+('Xd9F3Hy9CwjqIh3rC0MbBQmbuxoBxvZeakmvW5in', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiMFVpQXBTbTJGdjNaNkl2QmI0emZUNjBLcVRlZlh0UGFTTlBZbjJZciI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjQwOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYWRtaW4vYWRkUmFua2luZ3MvZXlKcGRpSTZJbkpxUkV4VFdHcHdTMGsyYW1aaE5uVlFTVTRyUm1jOVBTSXNJblpoYkhWbElqb2laMkoyT0N0VGJVczRWVzFGVGxsRVkybFlVMlZFWnowOUlpd2liV0ZqSWpvaVltVTRNbVExT0dJMllqQTJNVE0yTXpoaU5qYzNZVEV3TWpFd1lUUmxNMlUzTTJFM01EazJZelF5WWpjeU56RXpNams0TURCbFpHWTBOMkptTW1JMk5TSXNJblJoWnlJNklpSjkiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19', 1761558363);
 
 -- --------------------------------------------------------
 
@@ -424,6 +451,12 @@ ALTER TABLE `quizzes`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `rankings`
+--
+ALTER TABLE `rankings`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `register_companies`
 --
 ALTER TABLE `register_companies`
@@ -476,7 +509,7 @@ ALTER TABLE `masters`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `personal_access_tokens`
@@ -495,6 +528,12 @@ ALTER TABLE `questions`
 --
 ALTER TABLE `quizzes`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `rankings`
+--
+ALTER TABLE `rankings`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `register_companies`

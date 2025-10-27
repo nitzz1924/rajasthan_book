@@ -100,7 +100,7 @@
                                             <ul class="list-inline mb-0">
                                                 <li class="list-inline-item">
                                                     <a href="#" class="btn btn-outline-secondary btn-border btn-sm editbtnmodal" data-bs-toggle="modal" data-bs-target="#editModal" data-record='@json($quizz)' title="Edit">
-                                                        <i class="ri-edit-2-fill"></i>
+                                                        <i class="ri-edit-2-fill" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"></i>
                                                     </a>
                                                 </li>
                                                 <li class="list-inline-item">
@@ -111,9 +111,18 @@
                                             </ul>
                                         </td>
                                         <td>
-                                            <a href="{{ route('admin.addQuestions',['id'=> $quizz->id]) }}">
-                                                <button type="button" class="btn btn-outline-primary btn-sm  waves-effect waves-light"><i class=" ri-questionnaire-line align-bottom me-1"></i> Add Questions</button>
-                                            </a>
+                                            <div class="d-flex justify-content-start">
+                                                <a href="{{ route('admin.addQuestions',['id'=> encrypt($quizz->id)]) }}">
+                                                    <button type="button" class="btn btn-outline-primary btn-sm btn-border me-1" data-bs-toggle="tooltip" data-bs-placement="top" title="Add or edit questions for this quiz">
+                                                        <i class="ri-questionnaire-fill align-bottom me-1"></i> Questions
+                                                    </button>
+                                                </a>
+                                                <a href="{{ route('admin.addRankings',['id'=> encrypt($quizz->id)]) }}">
+                                                    <button type="button" class="btn btn-outline-secondary btn-sm btn-border" data-bs-toggle="tooltip" data-bs-placement="top" title="Manage quiz rankings">
+                                                        <i class="ri-star-fill align-bottom me-1"></i> Rankings
+                                                    </button>
+                                                </a>
+                                            </div>
                                         </td>
                                     </tr>
                                     @endforeach
