@@ -18,4 +18,8 @@ class Quizz extends Model
         'quizzstatus',
         'quizzcoverimage',
     ];
+    public function questions()
+    {
+        return $this->hasMany(Question::class, 'quiz_id');
+    }
 }

@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\UserStores;
+use App\Http\Controllers\UserViews;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\WebsiteController;
 use App\Http\Controllers\AdminStores;
@@ -61,4 +63,22 @@ Route::controller(AdminStores::class)->group(function () {
     Route::post('/addRank', 'addRank')->name('admin.addRank');
     Route::post('/updateRank', 'updateRank')->name('admin.updateRank');
     Route::get('/deleteRank/{id}', 'deleteRank')->name('deleteRank');
+});
+
+
+#||-----------------------------------------------------------------------------------------------------------------------||
+
+
+//User Panel View Routes
+Route::prefix('user')->controller(UserViews::class)->group(function () {
+    Route::get('/Userlogin', 'login')->name('user.login');
+    Route::get('/registration', 'registration')->name('user.registration');
+    Route::get('/dashboard', 'dashboard')->name('user.dashboard');
+});
+
+
+//User Panel Store Routes
+Route::prefix('user')->controller(UserStores::class)->group(function () {
+    Route::post('/RegisterUser', 'RegisterUser')->name('user.RegisterUser');
+    Route::post('/LoginUser', 'LoginUser')->name('user.LoginUser');
 });

@@ -11,16 +11,10 @@ class RegisterUser extends Authenticatable
     use Notifiable;
     protected $table = 'register_users';
     protected $fillable = [
-        'mobilenumber',
-        'email',
         'username',
-        'otp',
-        'verifystatus',
+        'email',
+        'city',
+        'state',
         'password',
-        'user_type',
-        'activationRequest',
-        'profile',
-        'myroles',
-        'registrationstatus',
     ];
 }

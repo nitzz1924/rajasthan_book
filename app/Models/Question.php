@@ -15,4 +15,8 @@ class Question extends Model
         'marks_positive',
         'options',
     ];
+    public function quiz()
+    {
+        return $this->belongsTo(Quizz::class, 'quiz_id');
+    }
 }
