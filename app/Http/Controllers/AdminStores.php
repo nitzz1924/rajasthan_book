@@ -238,6 +238,7 @@ class AdminStores extends Controller
                 'quizzdescription' => $request->input('quizzdescription'),
                 'quizzstatus' => $request->input('quizzstatus'),
                 'quizzcoverimage' => $coverimage,
+                'completionstatus' => 'pending',
             ]);
             return back()->with('success', 'Quizz Created..!!!');
         } catch (Exception $e) {

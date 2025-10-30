@@ -4,7 +4,7 @@
 <title>User-Registration | {{env('APP_NAME')}}</title>
 @endpush
 <div id="registrationdiv">
-    <div class="row h-100 align-items-center justify-content-center min-height-100vh">
+    <div class="row h-100 align-items-center justify-content-start min-height-100vh ms-5">
         <div class="col-12 col-sm-8 col-md-6 col-lg-5 col-xl-4">
             <form action="{{ route('user.RegisterUser') }}" method="POST">
                 @csrf

@@ -59,5 +59,6 @@
     <!-- Main -->
     <script src="{{asset('UserPanelAssets/js/master.js')}}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/js/iziToast.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </body>
 </html>

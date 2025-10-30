@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Quizz;
 use App\Models\RegisterUser;
 use Auth;
 use Exception;
 use Hash;
+use DB;
 use Illuminate\Http\Request;
 use Validator;
 
@@ -76,4 +78,84 @@ class UserStores extends Controller
             return redirect()->back()->with('error', 'Something went wrong: ' . $e->getMessage());
         }
     }
+    public function saveAnswer(Request $request)
+    {
+        try {
+            $data = $request->validate([
+                'quizz_id' => 'required|integer',
+                'answers' => 'required|array',
+                'answers.*.question_id' => 'required|integer',
+                'answers.*.answer' => 'nullable|string',
+                'reset' => 'nullable|boolean',
+            ]);
+
+            $userId = Auth::guard('customer')->user()->id;
+            $quizzId = $data['quizz_id'];
+            $newAnswers = $data['answers'];
+
+            // ✅ If reset is true → delete existing record first
+            if (!empty($data['reset']) && $data['reset'] === true) {
+                DB::table('user_answers')
+                    ->where('user_id', $userId)
+                    ->where('quizz_id', $quizzId)
+                    ->delete();
+            }
+
+            // ✅ Check if user already has a record
+            $existing = DB::table('user_answers')
+                ->where('user_id', $userId)
+                ->where('quizz_id', $quizzId)
+                ->first();
+
+            if ($existing) {
+                // Decode existing JSON answers
+                $oldAnswers = json_decode($existing->answers, true) ?? [];
+
+                // ✅ Merge (replace existing question_id if already answered)
+                $merged = collect($oldAnswers)
+                    ->keyBy('question_id')
+                    ->merge(collect($newAnswers)->keyBy('question_id'))
+                    ->values()
+                    ->toArray();
+
+                // ✅ Update existing row
+                DB::table('user_answers')
+                    ->where('user_id', $userId)
+                    ->where('quizz_id', $quizzId)
+                    ->update([
+                        'answers' => json_encode($merged),
+                        'updated_at' => now(),
+                    ]);
+            } else {
+                // ✅ Insert new row if none exists
+                DB::table('user_answers')->insert([
+                    'user_id' => $userId,
+                    'quizz_id' => $quizzId,
+                    'answers' => json_encode($newAnswers),
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+
+            return response()->json(['success' => true]);
+        } catch (Exception $e) {
+            return response()->json(['error' => $e->getMessage()]);
+        }
+    }
+    public function updateCompletionStatus(Request $request)
+    {
+        try {
+            $quizzId = $request['quizz_id'];
+            $completionstatus = $request['completionstatus'];
+            $data = Quizz::find($quizzId)->update([
+                'completionstatus' => $completionstatus
+            ]);
+            return response()->json(['success' => true]);
+        } catch (Exception $e) {
+            return response()->json(['error' => $e->getMessage()]);
+        }
+
+    }
+
+
 }

@@ -17,6 +17,7 @@ class Quizz extends Model
         'quizzdescription',
         'quizzstatus',
         'quizzcoverimage',
+        'completionstatus',
     ];
     public function questions()
     {

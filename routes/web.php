@@ -74,6 +74,9 @@ Route::prefix('user')->controller(UserViews::class)->group(function () {
     Route::get('/Userlogin', 'login')->name('user.login');
     Route::get('/registration', 'registration')->name('user.registration');
     Route::get('/dashboard', 'dashboard')->name('user.dashboard');
+    Route::get('/playQuizz/{id}', 'playQuizz')->name('user.playQuizz');
+    Route::get('logoutuserpanel', 'logoutuserpanel')->name('user.logoutuserpanel');
+
 });
 
 
@@ -81,4 +84,7 @@ Route::prefix('user')->controller(UserViews::class)->group(function () {
 Route::prefix('user')->controller(UserStores::class)->group(function () {
     Route::post('/RegisterUser', 'RegisterUser')->name('user.RegisterUser');
     Route::post('/LoginUser', 'LoginUser')->name('user.LoginUser');
+    Route::post('/saveAnswer','saveAnswer')->name('user.saveAnswer');
+    Route::post('/updateCompletionStatus','updateCompletionStatus')->name('user.updateCompletionStatus');
+
 });

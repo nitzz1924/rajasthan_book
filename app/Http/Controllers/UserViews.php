@@ -21,10 +21,27 @@ class UserViews extends Controller
         if (!Auth::guard('customer')->check()) {
             return redirect()->to('/user/Userlogin');
         } else {
-            $quizzes = Quizz::withCount('questions')->orderByDesc('created_at')->where('quizzstatus','=','published')->get();
+            $quizzes = Quizz::withCount('questions')->orderByDesc('created_at')->where('quizzstatus', '=', 'published')->get();
             // dd( $quizzes);
             return view('UserPanel.dashboard', compact('quizzes'));
         }
 
     }
+    public function playQuizz($id)
+    {
+        if (!Auth::guard('customer')->check()) {
+            return redirect()->to('/user/Userlogin');
+        } else {
+            $quizz = Quizz::with('questions')->findOrFail(decrypt($id));
+            // dd( $quizz);
+            return view('UserPanel.play', compact('quizz'));
+        }
+
+    }
+    public function logoutuserpanel()
+    {
+        Auth::guard('customer')->logout();
+        return redirect()->route('user.login');
+    }
+
 }

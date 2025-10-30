@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Question extends Model
 {
     protected $table = 'questions';
+    protected $casts = [
+        'options' => 'array', // Automatically decode JSON
+    ];
     protected $fillable = [
         'quiz_id',
         'question_text',
