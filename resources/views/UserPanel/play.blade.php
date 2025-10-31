@@ -100,14 +100,16 @@
     }
 
     // Move to next question
-    function goToNextQuestion() {
+    async function goToNextQuestion() {
         const current = document.getElementById(`question-${currentQuestion}`);
         const selected = current.querySelector('input[type="radio"]:checked');
 
         if (selected) {
             const questionId = selected.name.replace('question_', '');
-            const answerValue = selected.value || '';
-            saveAnswer(questionId, answerValue, quizz_id);
+            const answerValue = selected.value || 'null';
+
+            // ✅ Wait until saveAnswer finishes
+            await saveAnswer(questionId, answerValue, quizz_id);
         }
 
         // Hide current question
@@ -119,59 +121,65 @@
             currentQuestionNum.textContent = currentQuestion + 1;
             startTimer();
         } else {
-            // 🎉 Quiz Completed
-            Swal.fire({
-                title: "Quiz Completed!"
-                , text: "Thank you for participating!"
-                , icon: "success"
-            }).then(() => {
-                updateCompletionStatus();
-            });
+            // ✅ Wait 200ms to ensure last response processed
+            setTimeout(() => {
+                showQuizResult(correctAnswersCount, totalQuestionsCount);
+            }, 200);
         }
     }
 
-    // ✅ Save user's answer
-    function saveAnswer(questionId, answerValue, quizz_id, reset = false) {
-        fetch("{{ route('user.saveAnswer') }}", {
-                method: "POST"
-                , headers: {
-                    "X-CSRF-TOKEN": "{{ csrf_token() }}"
-                    , "Content-Type": "application/json"
-                }
-                , body: JSON.stringify({
-                    quizz_id: quizz_id
-                    , answers: [{
-                        question_id: questionId
-                        , answer: answerValue
-                    }]
-                    , reset: reset // only true when restarting quiz
-                })
-            })
-            .then(res => res.json())
-            .then(data => console.log('✅ Saved:', data))
-            .catch(err => console.error('❌ Error:', err));
-    }
-
-    // ✅ Update completion status
-    function updateCompletionStatus() {
-        fetch("{{ route('user.updateCompletionStatus') }}", {
-                method: "POST"
-                , headers: {
-                    "X-CSRF-TOKEN": "{{ csrf_token() }}"
-                    , "Content-Type": "application/json"
-                }
-                , body: JSON.stringify({
-                    quizz_id: quizz_id
-                    , completionstatus: 'completed'
+        let correctAnswersCount = 0;
+        let totalQuestionsCount = 0;
+        function saveAnswer(questionId, answerValue, quizz_id, reset = false) {
+            return fetch("{{ route('user.saveAnswer') }}", {
+                method: "POST",
+                headers: {
+                    "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    quizz_id: quizz_id,
+                    answers: [{
+                        question_id: questionId,
+                        answer: answerValue
+                    }],
+                    reset: reset // only true when restarting quiz
                 })
             })
             .then(res => res.json())
             .then(data => {
-                console.log('✅ Completion Status Updated:', data);
-                window.location.href = "{{ route('user.dashboard') }}";
+                console.log('✅ Saved:', data);
+                if (data.correctAnswers !== undefined) {
+                    correctAnswersCount = data.correctAnswers;
+                    totalQuestionsCount = data.totalQuestions;
+                    console.log(`🎯 Correct: ${correctAnswersCount}/${totalQuestionsCount}`);
+                }
+
+                return data; // return so we can use it later
             })
-            .catch(err => console.error('❌ Error updating status:', err));
-    }
+            .catch(err => console.error('❌ Error:', err));
+        }
+
+        // ✅ Update completion status
+        function updateCompletionStatus() {
+            fetch("{{ route('user.updateCompletionStatus') }}", {
+                    method: "POST"
+                    , headers: {
+                        "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                        , "Content-Type": "application/json"
+                    }
+                    , body: JSON.stringify({
+                        quizz_id: quizz_id
+                        , completionstatus: 'completed'
+                    })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    console.log('✅ Completion Status Updated:', data);
+                    window.location.href = "{{ route('user.dashboard') }}";
+                })
+                .catch(err => console.error('❌ Error updating status:', err));
+        }
 
     // Attach next button handlers
     document.querySelectorAll('.next-btn').forEach(btn => {
@@ -180,6 +188,55 @@
 
     // Start first question timer
     startTimer();
+
+
+
+    //Show Results
+    function showQuizResult(correctAnswers, totalQuestions) {
+        const percentage = ((correctAnswers / totalQuestions) * 100).toFixed(1);
+
+        Swal.fire({
+            title: '<h2 class="quiz-complete-text">🎉 Quiz Completed!</h2>',
+            html: `
+                <div class="container text-white py-3 quiz-result-container">
+                    <div class="row align-items-center justify-content-center">
+                    <!-- Left: Circular Progress -->
+                    <div class="col-md-5 text-center mb-3 mb-md-0">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg" d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                        <path class="circle"
+                            stroke-dasharray="${percentage}, 100"
+                            d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                        <text x="18" y="20.35" class="percentage">${correctAnswers}/${totalQuestions}</text>
+                        </svg>
+                    </div>
+
+                    <!-- Right: Image + Text -->
+                    <div class="col-md-7 text-center">
+                        <p class="mb-0 text-light">You got <strong>${correctAnswers}</strong> out of <strong>${totalQuestions}</strong> correct!</p>
+                    </div>
+                    </div>
+                </div>
+                `,
+                background: 'rgba(15, 15, 25, 0.85)',
+                color: '#fff',
+                showConfirmButton: true,
+                confirmButtonText: 'Back to Dashboard',
+                customClass: {
+                    popup: 'neon-popup-wide',
+                    confirmButton: 'btn btn-light rounded-3'
+                },
+                buttonsStyling: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                updateCompletionStatus();
+            }
+        });
+    }
 
 </script>
 

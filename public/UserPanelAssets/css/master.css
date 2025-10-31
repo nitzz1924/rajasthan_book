@@ -2442,21 +2442,19 @@ input:-ms-input-placeholder {
 
 .quiz-card {
   transition: all 0.35s ease;
-  border: 0px;
+  border: 2px solid;
+  border-bottom-color: #00fff6;
 }
 
 .quiz-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
   cursor: pointer;
-  border: 1px solid;
-  border-bottom-color: white;
 }
 
 
 .quiz-card-body {
-  background: linear-gradient(135deg, #1abc9c, #2c3e50);
-  /* green-blue gradient */
+  background: linear-gradient(135deg, #121317fa, #181d2e);
   padding: 1rem;
 }
 
@@ -2506,4 +2504,59 @@ input:-ms-input-placeholder {
 .form-check:hover {
   background-color: #e9f2ff;
   box-shadow: 0 0 8px rgba(0, 114, 255, 0.3);
+}
+
+/* Glassmorphic dark neon container */
+.quiz-result-container {
+  background: rgb(17 20 24 / 64%);
+}
+
+/* SVG Progress */
+.circular-chart {
+  width: 130px;
+  height: 130px;
+}
+
+.circle-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 3.8;
+}
+
+.circle {
+  fill: none;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke: #00ffff;
+  animation: progress 1s ease-out forwards;
+}
+
+@keyframes progress {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+
+.percentage {
+  fill: #fff;
+  font-size: 0.45em;
+  text-anchor: middle;
+}
+
+/* Image Glow */
+.quiz-result-image {
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  border: 2px solid rgba(0, 255, 255, 0.4);
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .circular-chart {
+    width: 110px;
+    height: 110px;
+  }
+
+  .quiz-result-container {
+    text-align: center;
+  }
 }

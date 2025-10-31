@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Quizz;
 use App\Models\RegisterUser;
+use App\Models\UserAnswer;
 use Auth;
 use Exception;
 use Hash;
@@ -81,63 +82,48 @@ class UserStores extends Controller
     public function saveAnswer(Request $request)
     {
         try {
-            $data = $request->validate([
-                'quizz_id' => 'required|integer',
-                'answers' => 'required|array',
-                'answers.*.question_id' => 'required|integer',
-                'answers.*.answer' => 'nullable|string',
-                'reset' => 'nullable|boolean',
+            $userId = Auth::guard('customer')->id();
+            $quizzId = $request['quizz_id'];
+            $reset = $data['reset'] ?? false;
+
+            // ✅ Deduplicate new answers within the same request
+            $newAnswers = collect($request['answers'])
+                ->keyBy('question_id')
+                ->values(); // remove duplicates inside request
+
+            // ✅ Fetch or create existing record
+            $userAnswer = UserAnswer::firstOrNew([
+                'user_id' => $userId,
+                'quizz_id' => $quizzId,
             ]);
 
-            $userId = Auth::guard('customer')->user()->id;
-            $quizzId = $data['quizz_id'];
-            $newAnswers = $data['answers'];
-
-            // ✅ If reset is true → delete existing record first
-            if (!empty($data['reset']) && $data['reset'] === true) {
-                DB::table('user_answers')
-                    ->where('user_id', $userId)
-                    ->where('quizz_id', $quizzId)
-                    ->delete();
+            if ($reset) {
+                $userAnswer->answers = [];
             }
 
-            // ✅ Check if user already has a record
-            $existing = DB::table('user_answers')
-                ->where('user_id', $userId)
-                ->where('quizz_id', $quizzId)
-                ->first();
+            $existingAnswers = collect($userAnswer->answers ?? []);
 
-            if ($existing) {
-                // Decode existing JSON answers
-                $oldAnswers = json_decode($existing->answers, true) ?? [];
+            // ✅ Merge old + new (replace if question_id already exists)
+            $merged = $existingAnswers
+                ->keyBy('question_id')
+                ->merge($newAnswers->keyBy('question_id'))
+                ->values()
+                ->toArray();
 
-                // ✅ Merge (replace existing question_id if already answered)
-                $merged = collect($oldAnswers)
-                    ->keyBy('question_id')
-                    ->merge(collect($newAnswers)->keyBy('question_id'))
-                    ->values()
-                    ->toArray();
+            $userAnswer->answers = $merged;
+            $userAnswer->save();
 
-                // ✅ Update existing row
-                DB::table('user_answers')
-                    ->where('user_id', $userId)
-                    ->where('quizz_id', $quizzId)
-                    ->update([
-                        'answers' => json_encode($merged),
-                        'updated_at' => now(),
-                    ]);
-            } else {
-                // ✅ Insert new row if none exists
-                DB::table('user_answers')->insert([
-                    'user_id' => $userId,
-                    'quizz_id' => $quizzId,
-                    'answers' => json_encode($newAnswers),
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
-            }
+             // ✅ Calculate correct answers (where "answer" == "1")
+            $answersData = collect($userAnswer->answers);
+            $correctAnswers = $answersData->where('answer', '1')->count();
+            $totalQuestions = $answersData->count();
 
-            return response()->json(['success' => true]);
+            return response()->json([
+                'success' => true,
+                'correctAnswers' => $correctAnswers,
+                'totalQuestions' => $totalQuestions,
+            ]);
+            
         } catch (Exception $e) {
             return response()->json(['error' => $e->getMessage()]);
         }
@@ -156,6 +142,5 @@ class UserStores extends Controller
         }
 
     }
-
 
 }
