@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 30, 2025 at 01:47 PM
+-- Generation Time: Nov 01, 2025 at 09:22 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -38,10 +38,8 @@ CREATE TABLE `cache` (
 --
 
 INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('cinderellatravel-cache-d8c7a5e34f51b270f97387f53d3aeca2', 'i:1;', 1760591702),
-('cinderellatravel-cache-d8c7a5e34f51b270f97387f53d3aeca2:timer', 'i:1760591702;', 1760591702),
-('rajasthan-book-cache-08dffde1e003102f32eef787cf8e47e4', 'i:1;', 1761804216),
-('rajasthan-book-cache-08dffde1e003102f32eef787cf8e47e4:timer', 'i:1761804216;', 1761804216);
+('rajasthan-book-cache-08dffde1e003102f32eef787cf8e47e4', 'i:1;', 1761984167),
+('rajasthan-book-cache-08dffde1e003102f32eef787cf8e47e4:timer', 'i:1761984167;', 1761984167);
 
 -- --------------------------------------------------------
 
@@ -246,8 +244,8 @@ CREATE TABLE `quizzes` (
 --
 
 INSERT INTO `quizzes` (`id`, `quizztitle`, `starttime`, `endtime`, `durationseconds`, `participationprice`, `currency`, `quizzdescription`, `quizzcoverimage`, `quizzstatus`, `completionstatus`, `created_at`, `updated_at`) VALUES
-(1, 'Cricket Quizz', '2025-10-25T16:12', '2025-10-25T19:12', '0', '0', 'INR', 'sdfsdddddddddddddddddfdsf', '1761390950_FnkWDXIXoAEEUZt.jpeg', 'published', 'pending', '2025-10-25 05:13:04', '2025-10-30 10:11:24'),
-(2, 'Main Quizz', '2025-10-25T16:52', '2025-10-25T16:52', '0', '0', 'INR', 'This is Quizz Description', '1761391398_pexels-anton-8100-46924.jpg', 'published', 'completed', '2025-10-25 05:53:18', '2025-10-30 12:05:20');
+(1, 'Updated Quizz', '2025-10-25T16:12', '2025-10-25T19:12', '0', '0', 'INR', 'sdfsdddddddddddddddddfdsf', '1761390950_FnkWDXIXoAEEUZt.jpeg', 'published', 'pending', '2025-10-25 05:13:04', '2025-11-01 08:17:01'),
+(2, 'Main Quizz', '2025-10-25T16:52', '2025-10-25T16:52', '0', '0', 'INR', 'This is Quizz Description', '1761902251_loginback.jpg', 'published', 'completed', '2025-10-25 05:53:18', '2025-11-01 06:04:11');
 
 -- --------------------------------------------------------
 
@@ -270,8 +268,11 @@ CREATE TABLE `rankings` (
 --
 
 INSERT INTO `rankings` (`id`, `quizz_id`, `rank`, `rank_price`, `description`, `created_at`, `updated_at`) VALUES
-(1, '2', '16', '4000', 'The data is being provided to the clients on an \"as is\" and \"what-is\" basis as provided by the trading member. The Exchange shall not be liable for any delays, errors, omissions, commissions, inaccuracies in rendering the data. In no event shall the Exchange be liable for any damages, including without limitation direct or indirect, special, incidental, or consequential damages, losses or expenses arising in connection with the data provided by the Exchange through this facility.', '2025-10-27 02:51:29', '2025-10-27 04:11:25'),
-(2, '2', '16', '200', 'You are requested to note that in the event of trading member being declared as defaulter/expelled, all transactions executed on the exchange trading platform within 90 calendar days prior to the effective date of disablement of the trading member or after the latest monthly/quarterly settlement date, if any, in respect of the claimant whichever is later shall be considered eligible for compensation from IPFT subject to Rules, Byelaws, Regulations, guidelines etc. of the Exchange and SEBI circulars and subject to the appropriate norms laid down by the relevant Committee. For details, you may refer the policy hosted on the website', '2025-10-27 02:57:31', '2025-10-27 02:57:31');
+(4, '2', '1', '100', '100 Cash Price with limited offers', '2025-11-01 05:40:53', '2025-11-01 07:24:19'),
+(5, '2', '2', '200', '200 Cash Price with limited offers', '2025-11-01 07:24:47', '2025-11-01 07:24:47'),
+(6, '2', '3', '300', '300 Cash Price with limited offers', '2025-11-01 07:25:00', '2025-11-01 07:25:00'),
+(7, '2', '4', '400', '400 Cash Price with limited offers', '2025-11-01 07:25:13', '2025-11-01 07:25:13'),
+(8, '2', '5', '500', '500 Cash Price with limited offers', '2025-11-01 07:25:31', '2025-11-01 07:25:31');
 
 -- --------------------------------------------------------
 
@@ -326,10 +327,8 @@ CREATE TABLE `register_users` (
 --
 
 INSERT INTO `register_users` (`id`, `username`, `email`, `city`, `state`, `password`, `created_at`, `updated_at`) VALUES
-(61, 'Nitesh', 'nb@gmail.com', 'ajmer', 'Rajasthan', '$2y$12$owrtswuuxx038FjSkv6foONZ0yyMerYeGNsY/SgT75azjRa6byvQ6', '2025-10-28 11:01:09', '2025-10-28 11:01:09'),
-(62, 'depak', 'ans@gmail.com', 'ajmer', 'Rajasthan', '$2y$12$W0UZOu1ylZbuUNHZ5jfPPe.ipYPNnPMxNIX8MSmmfU1KEkI482WKK', '2025-10-28 11:08:09', '2025-10-28 11:08:09'),
-(63, 'raj', 'nitzz@gmail.com', 'ajmer', 'Rajasthan', '$2y$12$0LxImM3oKIvREcFShpe0LOJ8kLA1cNEwX7pV4XGIjVM8BvTwtrknS', '2025-10-28 11:22:45', '2025-10-28 11:22:45'),
-(64, 'shakti', 'shakti@gmail.com', 'ajmer', 'Rajasthan', '$2y$12$3/Mk1QD41KAy2crFqI07mOCnQWfpMup7grkoBt6BYuDSFzztXEBJe', '2025-10-28 11:47:15', '2025-10-28 11:47:15');
+(64, 'shakti', 'shakti@gmail.com', 'ajmer', 'Rajasthan', '$2y$12$3/Mk1QD41KAy2crFqI07mOCnQWfpMup7grkoBt6BYuDSFzztXEBJe', '2025-10-28 11:47:15', '2025-10-28 11:47:15'),
+(65, 'Anshuman', 'anshuman@gmail.com', 'Jaipur', 'Rajasthan', '$2y$12$OdVtjdQCMAd.Y83kE75P4eI1rdgk7zX6wc1X8gEMIdNnu8NAXAamy', '2025-11-01 05:45:50', '2025-11-01 05:45:50');
 
 -- --------------------------------------------------------
 
@@ -351,7 +350,7 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('1XXWoVyEN2sgupd3ITckuirtYtEH8egQOZS18UtB', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'YTo2OntzOjY6Il90b2tlbiI7czo0MDoiblpoOEx2RUNUVDZvb1I2Z3VjVW5QTW15YVhCb1hRRmZaM051cFhjbSI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzY6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC91c2VyL2Rhc2hib2FyZCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE7czoyMToicGFzc3dvcmRfaGFzaF9zYW5jdHVtIjtzOjYwOiIkMnkkMTIkLmFQcVE1NnBWVng5LnVnU1VsUG92LnJLSnNLUXVyWUh1NkVLR3ZLNWU2U0NwN1hSbkZxckciO3M6NTU6ImxvZ2luX2N1c3RvbWVyXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6NjQ7fQ==', 1761826313);
+('6o7Cp9sQqpQTHJ2mcWKHU4DRkZ76uwhuSLMY9LIy', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoieXhiRVFnRDNiZVQ2b2tubEpiRDhhem5GQ0FtR1RLOFRSMTF0UmZhTSI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9kYXNoYm9hcmQiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjIxOiJwYXNzd29yZF9oYXNoX3NhbmN0dW0iO3M6NjA6IiQyeSQxMiQuYVBxUTU2cFZWeDkudWdTVWxQb3YucktKc0tRdXJZSHU2RUtHdks1ZTZTQ3A3WFJuRnFyRyI7czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1761985218);
 
 -- --------------------------------------------------------
 
@@ -380,7 +379,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `two_factor_secret`, `two_factor_recovery_codes`, `two_factor_confirmed_at`, `remember_token`, `current_team_id`, `profile_photo_path`, `created_at`, `updated_at`) VALUES
-(1, 'Rajasthan Book', 'rajbook@gmail.com', NULL, '$2y$12$.aPqQ56pVVx9.ugSUlPov.rKJsKQurYHu6EKGvK5e6SCp7XRnFqrG', NULL, NULL, NULL, '4HYCHsYpzdtBWR6w2chuj2m87zP5bsFFAZpyAeEOcN8lfYXvRxo0uMLlfZxR', NULL, NULL, '2024-09-04 04:20:07', '2025-08-05 12:56:19');
+(1, 'Rajasthan Book', 'rajbook@gmail.com', NULL, '$2y$12$.aPqQ56pVVx9.ugSUlPov.rKJsKQurYHu6EKGvK5e6SCp7XRnFqrG', NULL, NULL, NULL, 'lFqp1yrjWDkKWCddOVoZkUC8870bjaQ48iZM1J1EzBB7hZxSVT1NYXDBdRzT', NULL, NULL, '2024-09-04 04:20:07', '2025-08-05 12:56:19');
 
 -- --------------------------------------------------------
 
@@ -402,7 +401,8 @@ CREATE TABLE `user_answers` (
 --
 
 INSERT INTO `user_answers` (`id`, `user_id`, `quizz_id`, `answers`, `created_at`, `updated_at`) VALUES
-(3, '64', '2', '[{\"question_id\":\"3\",\"answer\":\"1\"},{\"question_id\":\"5\",\"answer\":\"0\"},{\"question_id\":\"7\",\"answer\":\"1\"},{\"question_id\":\"7\",\"answer\":\"0\"}]', '2025-10-30 11:24:21', '2025-10-30 11:52:36');
+(13, '64', '2', '[{\"question_id\":\"3\",\"answer\":\"1\"},{\"question_id\":\"5\",\"answer\":\"0\"},{\"question_id\":\"7\",\"answer\":\"1\"}]', '2025-10-31 12:08:21', '2025-10-31 12:08:26'),
+(14, '65', '2', '[{\"question_id\":\"3\",\"answer\":\"0\"},{\"question_id\":\"5\",\"answer\":\"1\"},{\"question_id\":\"7\",\"answer\":\"1\"}]', '2025-11-01 06:04:01', '2025-11-01 06:04:06');
 
 --
 -- Indexes for dumped tables
@@ -567,7 +567,7 @@ ALTER TABLE `quizzes`
 -- AUTO_INCREMENT for table `rankings`
 --
 ALTER TABLE `rankings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `register_companies`
@@ -579,7 +579,7 @@ ALTER TABLE `register_companies`
 -- AUTO_INCREMENT for table `register_users`
 --
 ALTER TABLE `register_users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=65;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=66;
 
 --
 -- AUTO_INCREMENT for table `users`
@@ -591,7 +591,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `user_answers`
 --
 ALTER TABLE `user_answers`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

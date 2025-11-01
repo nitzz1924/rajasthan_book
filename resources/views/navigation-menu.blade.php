@@ -13,6 +13,7 @@
         <!-- Light Logo-->
         <a href="index.html" class="logo logo-light">
             <span class="logo-sm">
+                <span class="fw-bolder text-white fs-3">ADMIN PANEL</span>
                 <img src="{{ asset('adminAssets/images/ajfavicon.jpg') }}" alt="" height="40" />
             </span>
             <span class="logo-lg">
@@ -42,7 +43,7 @@
                         <span data-key="t-widgets">Master Settings</span>
                     </a>
                 </li>
-                <li class="nav-item">
+                {{-- <li class="nav-item">
                     <a class="nav-link menu-link collapsed" href="#sidebarLayouts" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sidebarLayouts">
                         <i class="ri-question-line"></i> <span data-key="t-layouts">Quizzes</span> <span class="badge badge-pill bg-danger" data-key="t-hot">Hot</span>
                     </a>
@@ -50,15 +51,15 @@
                         <ul class="nav nav-sm flex-column">
                             <li class="nav-item">
                                 <a href="{{ route('addnewblog') }}" class="nav-link" data-key="t-vertical">Add Quizz</a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="{{ route('blogsadmin') }}" class="nav-link" data-key="t-vertical">Quizzes</a>
-                            </li>
-                        </ul>
-                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('blogsadmin') }}" class="nav-link" data-key="t-vertical">Quizzes</a>
                 </li>
             </ul>
         </div>
+        </li> --}}
+        </ul>
     </div>
-    <div class="sidebar-background"></div>
+</div>
+<div class="sidebar-background"></div>
 </div>

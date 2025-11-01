@@ -76,7 +76,8 @@ class UserStores extends Controller
             Auth::guard('customer')->login($user);
             return redirect()->route('user.dashboard')->with('success', 'Login successful! Welcome back, ' . $user->username . '!');
         } catch (Exception $e) {
-            return redirect()->back()->with('error', 'Something went wrong: ' . $e->getMessage());
+            dd($e->getMessage());
+            return redirect()->back()->with('error', 'Something went wrong !');
         }
     }
     public function saveAnswer(Request $request)
@@ -113,7 +114,7 @@ class UserStores extends Controller
             $userAnswer->answers = $merged;
             $userAnswer->save();
 
-             // ✅ Calculate correct answers (where "answer" == "1")
+            // ✅ Calculate correct answers (where "answer" == "1")
             $answersData = collect($userAnswer->answers);
             $correctAnswers = $answersData->where('answer', '1')->count();
             $totalQuestions = $answersData->count();
@@ -123,7 +124,7 @@ class UserStores extends Controller
                 'correctAnswers' => $correctAnswers,
                 'totalQuestions' => $totalQuestions,
             ]);
-            
+
         } catch (Exception $e) {
             return response()->json(['error' => $e->getMessage()]);
         }

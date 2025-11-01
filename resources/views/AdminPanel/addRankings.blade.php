@@ -19,7 +19,7 @@
                     <h4 class="mb-sm-0">@yield('title')</h4>
                     <div class="page-title-right">
                         <ol class="breadcrumb m-0">
-                            <li class="breadcrumb-item"><a href="javascript: void(0);">dashboard</a></li>
+                            <li class="breadcrumb-item"><a href="{{route('dashboard')}}">dashboard</a></li>
                             <li class="breadcrumb-item active">@yield('title')</li>
                         </ol>
                     </div>
@@ -106,7 +106,7 @@
                                                     <label class="form-label">Rank</label>
                                                     <select name="rank" id="question_type" class="form-select" required>
                                                         <option value="">--select-rank--</option>
-                                                        @for ($op = 1; $op <= 20; $op++) <option value="{{ $op }}">{{ $op }}</option>
+                                                        @for ($op = 1; $op <= 5; $op++) <option value="{{ $op }}">{{ $op }}</option>
                                                             @endfor
                                                     </select>
                                                 </div>
@@ -237,7 +237,8 @@
                 </div>
             </div>`;
 
-                $('#modalbodyedit').append(modalbody);
-            });
+            $('#modalbodyedit').append(modalbody);
+        });
+
     </script>
 </x-app-layout>

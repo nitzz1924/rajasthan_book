@@ -28,14 +28,21 @@
                         </div>
                     </div>
                     <div class="text-end mt-3">
-                        <a href="{{ route('user.playQuizz', ['id' => encrypt($data->id)]) }}" class="btn btn-light btn-sm fw-semibold px-4 py-2 {{ $data->completionstatus == 'completed' ? 'disabled' : '' }}">
-                            {{ $data->completionstatus == 'completed' ? 'Quiz Completed' : '🎮 Start Quiz' }}
-                        </a>
+                        @if($data->completionstatus == 'completed')
+                            <a href="{{ route('user.myrankings', ['id' => encrypt($data->id)]) }}" class="btn btn-outline-light btn-sm fw-semibold px-4 py-2">
+                                🏆 Show Ranking
+                            </a>
+                        @else
+                            <a href="{{ route('user.playQuizz', ['id' => encrypt($data->id)]) }}" class="btn btn-light btn-sm fw-semibold px-4 py-2">
+                                🎮 Start Quiz
+                            </a>
+                        @endif
                     </div>
                 </div>
             </div>
         </div>
         @endforeach
+
     </div>
 </div>
 @endsection

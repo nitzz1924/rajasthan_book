@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\UserStores;
 use App\Http\Controllers\UserViews;
+use App\Models\Quizz;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\WebsiteController;
 use App\Http\Controllers\AdminStores;
@@ -24,7 +25,9 @@ Route::middleware([
     'verified',
 ])->group(function () {
     Route::get('/dashboard', function () {
-        return view('AdminPanel.dashboard');
+        $allquizzes = Quizz::orderByDesc('created_at')->get();
+        $quizzcnt = Quizz::count();
+        return view('AdminPanel.blogs', compact('allquizzes', 'quizzcnt'));
     })->name('dashboard');
 });
 
@@ -76,6 +79,7 @@ Route::prefix('user')->controller(UserViews::class)->group(function () {
     Route::get('/dashboard', 'dashboard')->name('user.dashboard');
     Route::get('/playQuizz/{id}', 'playQuizz')->name('user.playQuizz');
     Route::get('logoutuserpanel', 'logoutuserpanel')->name('user.logoutuserpanel');
+    Route::get('myrankings/{id}', 'myrankings')->name('user.myrankings');
 
 });
 
@@ -84,7 +88,7 @@ Route::prefix('user')->controller(UserViews::class)->group(function () {
 Route::prefix('user')->controller(UserStores::class)->group(function () {
     Route::post('/RegisterUser', 'RegisterUser')->name('user.RegisterUser');
     Route::post('/LoginUser', 'LoginUser')->name('user.LoginUser');
-    Route::post('/saveAnswer','saveAnswer')->name('user.saveAnswer');
-    Route::post('/updateCompletionStatus','updateCompletionStatus')->name('user.updateCompletionStatus');
+    Route::post('/saveAnswer', 'saveAnswer')->name('user.saveAnswer');
+    Route::post('/updateCompletionStatus', 'updateCompletionStatus')->name('user.updateCompletionStatus');
 
 });

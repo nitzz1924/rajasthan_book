@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Quizz;
+use App\Models\Ranking;
+use App\Models\RegisterUser;
 use Auth;
 use Illuminate\Http\Request;
 
@@ -42,6 +44,17 @@ class UserViews extends Controller
     {
         Auth::guard('customer')->logout();
         return redirect()->route('user.login');
+    }
+    public function myrankings($id)
+    {
+        $decryptedid = decrypt($id);
+        $users = RegisterUser::orderByDesc('created_at')->whereIn('id', function ($query) use ($decryptedid) {
+            $query->select('user_id')
+                ->from('user_answers')
+                ->where('quizz_id', $decryptedid);
+        })->get();
+        $ranks = Ranking::where('quizz_id', $decryptedid)->get();
+        return view('UserPanel.myranking',compact('users','ranks'));
     }
 
 }
