@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\UserStores;
 use App\Http\Controllers\UserViews;
+use App\Http\Controllers\WebsiteViews;
 use App\Models\Quizz;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\WebsiteController;
@@ -10,7 +11,7 @@ use App\Http\Controllers\AdminViews;
 
 
 Route::get('/', function () {
-    return view('auth.login');
+    return view('Website.index');
 })
 ;
 
@@ -91,4 +92,15 @@ Route::prefix('user')->controller(UserStores::class)->group(function () {
     Route::post('/saveAnswer', 'saveAnswer')->name('user.saveAnswer');
     Route::post('/updateCompletionStatus', 'updateCompletionStatus')->name('user.updateCompletionStatus');
 
+});
+
+
+#||-----------------------------------------------------------------------------------------------------------------------||
+
+//Website Routes
+Route::controller(WebsiteViews::class)->group(function () {
+    Route::get('/', 'home')->name('web.home');
+    Route::get('/about-us', 'about')->name('web.about');
+    Route::get('/our-blogs', 'blogs')->name('web.blogs');
+    Route::get('/contact-us', 'contact')->name('web.contact');
 });
