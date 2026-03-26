@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +8,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
     <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
     <link rel="stylesheet" href="{{asset('websiteAssets/css/customstyle.css')}}" />
+    @vite('resources/js/app.js')
 </head>
+
 <body>
 
     <nav class="navbar navbar-expand-lg bg-light navbar-light py-3">
@@ -20,16 +23,20 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link {{ Route::currentRouteNamed('web.home') ? 'active' : '' }}" href="{{route('web.home')}}">Home</a>
+                        <a class="nav-link {{ Route::currentRouteNamed('web.home') ? 'active' : '' }}"
+                            href="{{route('web.home')}}">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ Route::currentRouteNamed('web.about') ? 'active' : '' }}" href="{{route('web.about')}}">About Us</a>
+                        <a class="nav-link {{ Route::currentRouteNamed('web.about') ? 'active' : '' }}"
+                            href="{{route('web.about')}}">About Us</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ Route::currentRouteNamed('web.blogs') ? 'active' : '' }}" href="{{route('web.blogs')}}">Blog</a>
+                        <a class="nav-link {{ Route::currentRouteNamed('web.blogs') ? 'active' : '' }}"
+                            href="{{route('web.blogs')}}">Blog</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ Route::currentRouteNamed('web.contact') ? 'active' : '' }}" href="{{route('web.contact')}}">Contact Us</a>
+                        <a class="nav-link {{ Route::currentRouteNamed('web.contact') ? 'active' : '' }}"
+                            href="{{route('web.contact')}}">Contact Us</a>
                     </li>
                     {{-- <li class="nav-item">
                         <a class="nav-link" href="#">Quiz Dashboard</a>
@@ -80,16 +87,20 @@
                     <h5 class="fw-bold mb-3">Quick Links</h5>
                     <ul class="list-unstyled">
                         <li>
-                            <a href="{{route('web.home')}}" class="text-decoration-none text-secondary d-block mb-2">Home</a>
+                            <a href="{{route('web.home')}}"
+                                class="text-decoration-none text-secondary d-block mb-2">Home</a>
                         </li>
                         <li>
-                            <a href="{{route('web.about')}}" class="text-decoration-none text-secondary d-block mb-2">About Us</a>
+                            <a href="{{route('web.about')}}"
+                                class="text-decoration-none text-secondary d-block mb-2">About Us</a>
                         </li>
                         <li>
-                            <a href="{{route('web.blogs')}}" class="text-decoration-none text-secondary d-block mb-2">Blog</a>
+                            <a href="{{route('web.blogs')}}"
+                                class="text-decoration-none text-secondary d-block mb-2">Blog</a>
                         </li>
                         <li>
-                            <a href="{{route('web.contact')}}" class="text-decoration-none text-secondary d-block mb-2">Contact Us</a>
+                            <a href="{{route('web.contact')}}"
+                                class="text-decoration-none text-secondary d-block mb-2">Contact Us</a>
                         </li>
                         {{-- <li>
                             <a href="#" class="text-decoration-none text-secondary d-block">Quiz Dashboard</a>
@@ -136,4 +147,5 @@
 
     </script>
 </body>
+
 </html>

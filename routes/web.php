@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\WebsiteController;
 use App\Http\Controllers\AdminStores;
 use App\Http\Controllers\AdminViews;
+use Illuminate\Support\Facades\Http;
+use Google\Client;
 
 
 Route::get('/', function () {
@@ -103,4 +105,30 @@ Route::controller(WebsiteViews::class)->group(function () {
     Route::get('/about-us', 'about')->name('web.about');
     Route::get('/our-blogs', 'blogs')->name('web.blogs');
     Route::get('/contact-us', 'contact')->name('web.contact');
+});
+
+
+Route::get('/test-notification', function () {
+
+    $client = new Client();
+    $client->setAuthConfig(storage_path('app/firebase.json'));
+    $client->addScope('https://www.googleapis.com/auth/firebase.messaging');
+
+    $token = $client->fetchAccessTokenWithAssertion();
+    $accessToken = $token['access_token'];
+
+    $fcmToken = "cjXoYNvB4WQVyGhSLxwsNo:APA91bEt-4zKts_SMMAMXdIGpWNz6zbeuLWRmxfHKIDmozyOX3xkB_kGY5HSlUmK9hvY96-EnRjhlMhTjb-cxuYJ9FhbAjIXgZNeM-oEAkCjOM2OD_F2qqE";
+
+    $response = Http::withToken($accessToken)
+        ->post("https://fcm.googleapis.com/v1/projects/first-firebase-f0773/messages:send", [
+            "message" => [
+                "token" => $fcmToken,
+                "notification" => [
+                    "title" => "🔥 New Notification",
+                    "body" => "Now it works with HTTP v1 🚀"
+                ],
+            ]
+        ]);
+
+    return $response->json();
 });
